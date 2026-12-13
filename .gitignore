@@ -4,6 +4,7 @@
 *.ps1
 *.dart
 *.apk
+*.aab
 *.zip
 *.bak
 __pycache__/
