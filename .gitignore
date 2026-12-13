@@ -2,6 +2,10 @@
 *.py
 *.pyc
 *.ps1
+*.dart
+*.apk
+*.zip
+*.bak
 __pycache__/
 test_*.html
 test_*.py
@@ -9,6 +13,12 @@ test-*.html
 test-*.txt
 *.tmp
 scratch/
+.localappdata/
+knomy/
+knomy-preview.html
+debug_mgse.js
+math_audit.js
+incometax_test.png
 
 # VS Code Chrome debug data
 .vscode/chrome/
