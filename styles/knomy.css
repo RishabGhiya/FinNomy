@@ -1,0 +1,771 @@
+/* =========================================================================
+   FinNomy Tools — Knomy Page Stylesheet
+   Inline with FinNomy design tokens & FinNomy Financial Suite slider
+   ========================================================================= */
+
+:root {
+  --blue: #0B63D8;
+  --blue-hover: #0952B3;
+  --blue-light: #EEF4FE;
+  --blue-border: #CFE0FA;
+  --green: #00B37E;
+  --green-hover: #00996B;
+  --green-light: #E6F8F2;
+  --green-border: #BFE8D9;
+  --navy: #0F2A4A;
+  --slate: #1E293B;
+  --grey: #64748B;
+  --border: #E2E8F0;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--slate);
+  line-height: 1.6;
+  scroll-snap-type: none !important;
+  height: auto !important;
+  background: #FFFFFF;
+}
+
+.landing-section-full {
+  width: 100%;
+  margin: 0;
+  padding: 46px 0;
+}
+
+.section-white {
+  background: #FFFFFF;
+}
+
+.section-grey {
+  background: #F8FAFC;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* 1. HERO SECTION (Exact Match to FinNomy Pages) */
+.hero-section {
+  background-color: #FFFFFF;
+  padding: 120px 0 44px 0;
+  width: 100%;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: 44px;
+}
+
+.knomy-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.knomy-logo-badge {
+  width: 50px;
+  height: 50px;
+  padding: 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(11, 99, 216, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.knomy-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.knomy-lockup-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.1;
+}
+
+.knomy-wordmark {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.knomy-tagline {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-top: 2px;
+}
+
+.hero-eyebrow {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #00B37E;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-size: clamp(2.15rem, 3.4vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.hero-subtitle {
+  font-size: 1.03rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 540px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.hero-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+  background: #0B63D8;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 13px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(11, 99, 216, 0.25);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-hero-primary:hover {
+  background: #094EB0;
+  transform: translateY(-1px);
+}
+
+.btn-hero-secondary {
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid #CBD5E1;
+  transition: all 0.2s ease;
+}
+
+.btn-hero-secondary:hover {
+  background: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0B63D8;
+  transform: translateY(-1px);
+}
+
+.hero-trust-badges {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #64748B;
+  flex-wrap: wrap;
+}
+
+.hero-visual-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* HERO OVERVIEW PHONE MOCKUP */
+.app-phone {
+  width: 286px;
+  background: #0F172A;
+  border-radius: 30px;
+  padding: 9px;
+  box-shadow: 0 20px 42px rgba(15, 23, 42, 0.18);
+  border: 2px solid #334155;
+  text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-screen {
+  background: #F4F7FB;
+  border-radius: 22px;
+  overflow: hidden;
+  color: #0F172A;
+  display: flex;
+  flex-direction: column;
+  min-height: 468px;
+}
+
+.app-topbar {
+  background: #FFFFFF;
+  padding: 10px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.app-topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.app-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0B63D8, #00B37E);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-topbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.app-pill-count {
+  background: #00B37E;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+.app-body {
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.app-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+.app-label-muted {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+.app-hero-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.app-chip-green {
+  display: inline-block;
+  background: #E6F8F2;
+  color: #047857;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.app-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.app-mini-stat {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  padding: 6px 8px;
+}
+
+.app-mini-stat.green { background: #F0FDF9; border-color: #BFE8D9; }
+.app-mini-stat.amber { background: #FFFBF2; border-color: #FDE68A; }
+
+.app-mini-val { font-size: 11px; font-weight: 800; margin-top: 1px; }
+.app-mini-sub { font-size: 8.5px; color: #64748B; }
+
+.app-bar-track {
+  height: 5px;
+  border-radius: 99px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.app-bar-fill { height: 100%; border-radius: 99px; background: #00B37E; }
+
+.app-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  padding: 4px 0;
+  border-top: 1px solid #F1F5F9;
+}
+
+.app-list-item:first-child { border-top: none; padding-top: 0; }
+
+.app-bottomnav {
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 2px 7px;
+  text-align: center;
+  font-size: 8px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.app-bottomnav .active { color: #0B63D8; font-weight: 800; }
+
+/* Real Overview Screenshot Frame inside Hero */
+.hero-real-phone-frame {
+  width: 268px;
+  background: #0F172A;
+  border-radius: 32px;
+  padding: 9px;
+  box-shadow: 0 28px 60px rgba(7, 20, 40, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-real-phone-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 34px 70px rgba(11, 99, 216, 0.22), 0 0 0 1px rgba(11, 99, 216, 0.14);
+}
+
+.hero-real-phone-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  display: block;
+}
+
+/* =========================================================================
+   STANDALONE KNOMY LEGAL PAGES (Privacy Policy & Terms for Google OAuth / Play)
+   ========================================================================= */
+.legal-hero-band {
+  padding: 112px 0 34px;
+  background: radial-gradient(circle at 12% 10%, rgba(11, 99, 216, 0.08), transparent 45%),
+              radial-gradient(circle at 88% 85%, rgba(0, 179, 126, 0.08), transparent 45%),
+              #FFFFFF;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-hero-band .legal-container {
+  text-align: center;
+}
+
+.legal-hero-band .knomy-brand-lockup {
+  justify-content: center;
+}
+
+.legal-hero-band .hero-title {
+  text-align: center;
+}
+
+.legal-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.legal-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.legal-back-link:hover {
+  text-decoration: underline;
+}
+
+.legal-doc-section {
+  padding: 40px 0 70px;
+  background: var(--bg-soft);
+}
+
+.legal-doc-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.legal-doc-banner {
+  background: linear-gradient(135deg, #EEF4FE 0%, #E6F8F2 100%);
+  border-bottom: 1px solid #CFE0FA;
+  color: #0F2A4A;
+  padding: 24px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.legal-doc-banner h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0F2A4A !important;
+}
+
+.legal-doc-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.legal-doc-body {
+  padding: 30px 32px 34px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.legal-doc-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 20px 0 8px;
+}
+
+.legal-doc-body p {
+  margin: 0 0 12px;
+  color: #334155;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.legal-doc-body ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: #334155;
+}
+
+.legal-doc-body li {
+  margin-bottom: 6px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.privacy-body p,
+.privacy-body li,
+.terms-body p,
+.terms-body li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.legal-doc-body hr {
+  border: 0;
+  border-top: 1px solid #E2E8F0;
+  margin: 22px 0;
+}
+
+.legal-doc-body code {
+  background: #F1F5F9;
+  color: #0F2A4A;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.legal-cross-nav {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* SECTION HEADERS */
+.section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 26px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.section-main-title {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+
+.section-main-subtitle {
+  font-size: 15px;
+  color: var(--grey);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* =========================================================================
+   2. INSIDE THE APP AUTO-SLIDER (Exact Match to "FinNomy Financial Suite")
+   ========================================================================= */
+.carousel-outer-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 14px auto 0;
+  padding: 0 10px;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 12px 4px 18px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 #F1F5F9;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-track::-webkit-scrollbar { height: 6px; display: block; }
+.carousel-track::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 10px; }
+.carousel-track::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+
+.carousel-card.app-slide-card {
+  flex: 0 0 calc((100% - 60px) / 3.5);
+  min-width: 268px;
+  max-width: 310px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 15px 15px;
+  text-align: center;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  user-select: none;
+}
+
+.carousel-card.app-slide-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px -4px rgba(11, 99, 216, 0.14);
+  border-color: var(--blue);
+}
+
+.screen-shot-frame {
+  width: 100%;
+  max-width: 208px;
+  margin: 0 auto 12px;
+  padding: 6px;
+  border-radius: 24px;
+  background: #0F172A;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+}
+
+.screen-shot-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  display: block;
+}
+
+.screen-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-light);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin: 0 auto 6px;
+}
+
+.app-slide-card h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 5px;
+}
+
+.app-slide-card p {
+  font-size: 12.5px;
+  color: var(--grey);
+  line-height: 1.5;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* =========================================================================
+   3. REVEAL GRID (6 UNIQUE FEATURES — Same as Bank Analyzer reveal-grid)
+   ========================================================================= */
+.reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.reveal-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.reveal-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.reveal-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.reveal-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 6px;
+}
+
+.reveal-card-desc {
+  font-size: 13.5px;
+  color: var(--grey);
+  line-height: 1.55;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+@media (max-width: 1024px) {
+  .carousel-card.app-slide-card {
+    flex: 0 0 calc((100% - 30px) / 2.5);
+  }
+  .reveal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .knomy-brand-lockup {
+    justify-content: center;
+  }
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: justify;
+  }
+  .hero-btn-group,
+  .hero-trust-badges {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section { padding: 104px 0 36px; }
+  .carousel-card.app-slide-card { flex: 0 0 82%; }
+  .reveal-grid { grid-template-columns: 1fr; }
+}
