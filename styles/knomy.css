@@ -643,18 +643,20 @@ html, body {
 
 .screen-shot-frame {
   width: 100%;
-  max-width: 208px;
+  max-width: 236px;
   margin: 0 auto 12px;
-  padding: 6px;
-  border-radius: 24px;
-  background: #0F172A;
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+  padding: 0;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
 .screen-shot-frame img {
   width: 100%;
   height: auto;
-  border-radius: 18px;
+  border-radius: 16px;
   display: block;
 }
 
