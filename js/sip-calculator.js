@@ -49,6 +49,12 @@ const shortFmt = (n) => {
     return '₹' + (n / 1000).toFixed(0) + 'k';
 };
 
+// Growth of 1 rupee invested at the start of every month (also right at 0% return)
+function sipGrowthFactor(monthlyRate, months) {
+    if (monthlyRate === 0) return months;
+    return ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+}
+
 // Mode Switcher function (Global callable)
 window.setSipMode = function(mode) {
     const tabBtns = document.querySelectorAll('.mode-toggle-btn, .tab-btn, .mode-tab-btn');
@@ -129,7 +135,7 @@ window.calculateSIP = function () {
 
     // --- Standard SIP Calculation (Nominal) ---
     let stdTotalInvested = sipInvestment * months;
-    let stdCurrentVal = sipInvestment * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+    let stdCurrentVal = sipInvestment * sipGrowthFactor(monthlyRate, months);
 
     // --- Step Up SIP Calculation (Nominal) ---
     let stepTotalInvested = 0;
@@ -340,7 +346,7 @@ function calculateSipReverse() {
         let unitSim = simulateSipUnit(1, r, months, sipStepUp);
         requiredSIP = targetGoal / unitSim;
     } else {
-        let factor = ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
+        let factor = sipGrowthFactor(r, months);
         requiredSIP = targetGoal / factor;
     }
 
@@ -467,7 +473,7 @@ function calculateSipGapAnalysis() {
             let unitSim = simulateSipUnit(1, nominalMonthlyRate, months, sipStepUp);
             extraSipNeeded = shortfall / unitSim;
         } else {
-            let factor = ((Math.pow(1 + nominalMonthlyRate, months) - 1) / nominalMonthlyRate) * (1 + nominalMonthlyRate);
+            let factor = sipGrowthFactor(nominalMonthlyRate, months);
             extraSipNeeded = shortfall / factor;
         }
     }
@@ -740,6 +746,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Consultation request submit
+    if (btnHvSubmit) {
+        btnHvSubmit.addEventListener('click', (e) => {
+            e.preventDefault();
+            const val = (id) => {
+                const el = document.getElementById(id);
+                return el ? el.value.trim() : '';
+            };
+            const name = val('sipHvName');
+            const email = val('sipHvEmail');
+            const mobile = val('sipHvMobile');
+
+            if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{10}$/.test(mobile)) {
+                alert('Please fill in your name, a valid email and a 10-digit mobile number.');
+                return;
+            }
+
+            const btnLabel = btnHvSubmit.textContent;
+            btnHvSubmit.disabled = true;
+            btnHvSubmit.textContent = 'Submitting...';
+
+            window.finnomySendConsultation({
+                name: name,
+                company: val('sipHvCompany'),
+                email: email,
+                mobile: mobile,
+                service: 'Planning for Systematic Investment Plan',
+                description: val('sipHvDesc') || 'Consultation request from the SIP calculator page'
+            }, btnHvSubmit, document.getElementById('sipHvSuccess'), btnLabel);
+        });
+    }
+
     // Mobile Hamburger Menu
     const hamburger = document.getElementById('mobile-menu-btn');
     const navLinks = document.getElementById('nav-links');
@@ -747,7 +785,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
-        navLinks.querySelectorAll('a').forEach(link => {
+        navLinks.querySelectorAll('a:not(.nav-link-tools)').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
             });
@@ -765,7 +803,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const toggleLink = dropdown.querySelector('.nav-link-tools');
         if (toggleLink) {
             toggleLink.addEventListener('click', (e) => {
-                if (window.innerWidth <= 768) {
+                if (window.innerWidth <= 1024) {
                     e.preventDefault();
                     dropdown.classList.toggle('active');
                 }
@@ -837,3 +875,80 @@ function initFaqAccordion() {
         }
     });
 }
+
+// "Send My Report" lead capture
+window.sendDashboardReport = function () {
+    const nameInput = document.getElementById('lcName-SIP');
+    const emailInput = document.getElementById('lcEmail-SIP');
+    const phoneInput = document.getElementById('lcPhone-SIP');
+    const btn = document.getElementById('lcBtn-SIP');
+    const feedback = document.getElementById('lcSuccess-SIP');
+    if (!btn || !nameInput || !emailInput) return;
+
+    const markError = (inputEl, isInvalid) => {
+        if (!inputEl) return;
+        inputEl.style.borderColor = isInvalid ? '#dc2626' : '#e2e8f0';
+        const errSpan = inputEl.nextElementSibling;
+        if (errSpan && errSpan.classList.contains('lc-error')) errSpan.style.display = isInvalid ? 'block' : 'none';
+    };
+
+    const userName = nameInput.value.trim();
+    const userEmail = emailInput.value.trim();
+    const userPhone = phoneInput ? phoneInput.value.trim() : '';
+    const badName = !userName;
+    const badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail);
+    const badPhone = !/^\d{10}$/.test(userPhone);
+    markError(nameInput, badName);
+    markError(emailInput, badEmail);
+    markError(phoneInput, badPhone);
+
+    if (badName || badEmail || badPhone) {
+        if (feedback) {
+            feedback.style.display = 'block';
+            feedback.style.color = '#dc2626';
+            feedback.textContent = 'Please fill all required fields correctly.';
+        }
+        return;
+    }
+
+    const text = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.innerText.trim() : '';
+    };
+
+    const inputs = [`Time: ${sipYears} Yrs`, `Return: ${sipRate}%`];
+    if (isSipStepUp) inputs.push(`Step-Up: ${sipStepUp}%`);
+    if (isSipInflation) inputs.push(`Inflation: ${sipInflation}%`);
+
+    const report = { user_name: userName, user_email: userEmail, user_phone: userPhone };
+
+    if (isSipSuperAdvance) {
+        report.calculator_name = 'SIP Target Goal Planner ✨';
+        report.label_1 = 'Extra SIP Needed';
+        report.val_1 = text('resExtraSipNeeded');
+        report.label_2 = 'Shortfall (Gap)';
+        report.val_2 = text('resShortfall');
+        report.label_3 = 'Projected Corpus';
+        report.val_3 = text('resProjectedCorpus');
+        report.advisor_fix = `<strong>Goal Check:</strong><br>Target Goal: ${text('resTargetGoal')}<br><br><em>${text('resGapMsg')}</em>`;
+        inputs.unshift(`Target Goal: ${fmt(sipGoalAmount)}`, `Current Portfolio: ${fmt(sipCurrentPortfolio)}`, `Existing SIP: ${fmt(sipExistingSip)}`);
+    } else {
+        report.calculator_name = 'Magic of SIP ✨';
+        report.label_1 = 'Total Investment';
+        report.val_1 = text('resInvested');
+        report.label_2 = 'Returns Earned';
+        report.val_2 = text('resGained');
+        report.label_3 = isSipInflation ? 'Total Real Value' : 'Total Estimated Wealth';
+        report.val_3 = text('resTotalValueBottom');
+        if (isSipInflation) report.advisor_fix = `<strong>Inflation Impact:</strong> ${text('resInflationVal')}`;
+        inputs.unshift(`Monthly SIP: ${fmt(sipInvestment)}`);
+    }
+    report.inputs_summary = inputs.join(' | ');
+
+    const btnLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '⏳ Sending...';
+    if (feedback) feedback.style.display = 'none';
+
+    window.finnomySendReport(report, btn, feedback, btnLabel);
+};

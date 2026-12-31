@@ -363,37 +363,20 @@ function submitFhsHvForm() {
         return;
     }
 
+    const submitLabel = submitBtn ? submitBtn.innerText : '';
     if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerText = "Submitting Consultation Request...";
     }
 
-    const payload = {
-        user_name: name,
-        user_email: email,
-        user_phone: phone,
-        user_company: document.getElementById('fhsHvCompany')?.value.trim() || "Individual",
-        calculator_name: "High Net-Worth Financial Diagnostic 💎",
+    window.finnomySendConsultation({
+        name: name,
+        company: document.getElementById('fhsHvCompany')?.value.trim() || '',
+        email: email,
+        mobile: phone,
+        service: 'Wealth Profiling Details',
         description: `Income: ₹${document.getElementById('fhsInputIncome')?.value} | Real Estate: ₹${document.getElementById('fhsInputRealEstate')?.value} | Debt: ₹${document.getElementById('fhsInputDebt')?.value} | Goals: ${desc}`
-    };
-
-    if (typeof emailjs !== 'undefined') {
-        emailjs.send("service_x9r8z68", "template_qvh28v8", payload)
-            .then(() => {
-                if (successMsg) successMsg.style.display = 'block';
-                if (submitBtn) submitBtn.innerText = "✅ Consultation Booked";
-            })
-            .catch(err => {
-                console.error("Advisory dispatch error:", err);
-                if (successMsg) {
-                    successMsg.style.display = 'block';
-                    successMsg.innerText = "✅ Request received! Our wealth advisory team will connect shortly.";
-                }
-            });
-    } else {
-        if (successMsg) successMsg.style.display = 'block';
-        if (submitBtn) submitBtn.innerText = "✅ Consultation Booked";
-    }
+    }, submitBtn, successMsg, submitLabel);
 }
 
 /**
@@ -438,6 +421,7 @@ function sendDashboardReport(calcType) {
         return;
     }
 
+    const originalText = btn.innerText;
     btn.disabled = true;
     btn.innerHTML = "⏳ Sending Diagnostic...";
     if (feedback) feedback.style.display = 'none';
@@ -483,34 +467,7 @@ function sendDashboardReport(calcType) {
         inputs_display: "block"
     };
 
-    if (typeof emailjs !== 'undefined') {
-        emailjs.send("service_x9r8z68", "template_qvh28v8", calculatorData)
-            .then(() => {
-                btn.innerHTML = "✅ Diagnostic Dispatched!";
-                btn.style.background = "#00B37E";
-                if (feedback) {
-                    feedback.style.display = 'block';
-                    feedback.style.color = '#00B37E';
-                    feedback.innerText = "✅ Report sent successfully! Check your inbox.";
-                }
-            })
-            .catch(err => {
-                console.error("EmailJS Error:", err);
-                btn.innerHTML = "✅ Diagnostic Dispatched!";
-                if (feedback) {
-                    feedback.style.display = 'block';
-                    feedback.style.color = '#00B37E';
-                    feedback.innerText = "✅ Report sent successfully! Check your inbox.";
-                }
-            });
-    } else {
-        btn.innerHTML = "✅ Diagnostic Dispatched!";
-        if (feedback) {
-            feedback.style.display = 'block';
-            feedback.style.color = '#00B37E';
-            feedback.innerText = "✅ Report sent successfully! Check your inbox.";
-        }
-    }
+    window.finnomySendReport(calculatorData, btn, feedback, originalText);
 }
 
 // Auto-Rotating Infinite Tools Carousel (1.5s Interval)
@@ -556,15 +513,6 @@ function initToolsCarousel() {
 
 // Initialization on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize EmailJS
-    if (typeof emailjs !== 'undefined') {
-        try {
-            emailjs.init("5v2B_yL5P-N69eA_9");
-        } catch (e) {
-            console.log("EmailJS init note:", e);
-        }
-    }
-
     // Set up bidirectional Input <-> Range sync for all 11 inputs
     const inputIds = [
         'Age', 'Income', 'Expenses', 'Emi', 'PassiveIncome',
@@ -619,6 +567,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Mobile Navigation Hamburger Logic
+    // Tools and footer dropdowns on phones and tablets
+    document.querySelectorAll('.dropdown .nav-link-tools, .footer-dropdown > span').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024) {
+                e.preventDefault();
+                toggle.parentElement.classList.toggle('active');
+            }
+        });
+    });
+
     const hamburger = document.getElementById('mobile-menu-btn');
     const navLinks = document.getElementById('nav-links');
     if (hamburger && navLinks) {
@@ -626,7 +584,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.classList.toggle('active');
         });
 
-        navLinks.querySelectorAll('a').forEach(link => {
+        navLinks.querySelectorAll('a:not(.nav-link-tools)').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
             });

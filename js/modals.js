@@ -120,9 +120,98 @@ document.addEventListener('keydown', function (e) {
     }
 });
 
+// Amounts, rates and years can never be negative in the calculators
+document.addEventListener('input', function (e) {
+    const el = e.target;
+    if (el && el.matches && el.matches('.sip-number-input, .calc-number-input, input[type="number"][id^="mgse"]') && parseFloat(el.value) < 0) {
+        el.value = Math.abs(parseFloat(el.value));
+    }
+}, true);
+
+// --- Shared Senders for Calculator Reports & Consultation Requests ---
+// Reports go out by email through the one working EmailJS account; consultation
+// requests go to the same Google Apps Script as the Connect form.
+const FINNOMY_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztbbWZMcmYxBelEOnD2mPmE7zC8ZcN-vqas2B9-HLUG1Btp7k-yn-EFBZ8fJu0DYXV/exec';
+const FINNOMY_CONTACT_EMAIL = 'info.finnomy@gmail.com';
+
+// Shows the true result of a send on the button and the message line under it.
+function finnomyTrackSend(sending, ui) {
+    const show = (ok, text) => {
+        if (!ui.message) return;
+        ui.message.style.display = 'block';
+        ui.message.style.color = ok ? '#059669' : '#dc2626';
+        ui.message.textContent = text;
+    };
+
+    return sending.then(() => {
+        show(true, ui.okText);
+        if (ui.btn) {
+            ui.btn.textContent = ui.doneLabel;
+            setTimeout(() => {
+                ui.btn.disabled = false;
+                ui.btn.textContent = ui.label;
+            }, 5000);
+        }
+        return true;
+    }).catch((err) => {
+        console.error('FinNomy send error:', err);
+        show(false, ui.failText + ' Please try again, or write to ' + FINNOMY_CONTACT_EMAIL + '.');
+        if (ui.btn) {
+            ui.btn.disabled = false;
+            ui.btn.textContent = ui.label;
+        }
+        return false;
+    });
+}
+
+window.finnomySendReport = function (params, btn, message, label) {
+    const data = Object.assign({
+        website_url: window.location.href,
+        return_url: window.location.href
+    }, params);
+    data.advisor_display = data.advisor_fix ? 'block' : 'none';
+    data.inputs_display = data.inputs_summary ? 'block' : 'none';
+
+    const sending = typeof emailjs === 'undefined'
+        ? Promise.reject(new Error('Email service did not load'))
+        : emailjs.send('service_finnomy', 'template_finnomy', data, '7K1hu5g_of5UBHzaG');
+
+    return finnomyTrackSend(sending, {
+        btn, message, label,
+        doneLabel: '✅ Report Sent!',
+        okText: '✅ Report sent! Check your inbox (and spam folder).',
+        failText: 'Your report could not be sent.'
+    });
+};
+
+window.finnomySendConsultation = function (details, btn, message, label) {
+    const body = Object.assign({
+        name: '', company: '', email: '', mobile: '', social: '', website: '',
+        service: '', description: '', formType: 'HighValueConsultation'
+    }, details);
+
+    const sending = fetch(FINNOMY_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(body)
+    });
+
+    return finnomyTrackSend(sending, {
+        btn, message, label,
+        doneLabel: '✅ Request Sent',
+        okText: '✅ Request sent! Our team will contact you shortly.',
+        failText: 'Your request could not be sent.'
+    });
+};
+
 // --- Modal Form Validation & Submission Logic ---
 function initFinNomyModals() {
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztbbWZMcmYxBelEOnD2mPmE7zC8ZcN-vqas2B9-HLUG1Btp7k-yn-EFBZ8fJu0DYXV/exec';
+    // Pages that also load main.js already have these forms wired there.
+    // Wiring them twice would send every request twice.
+    if (document.querySelector('script[src*="js/main.js"]')) return;
+
+    const APPS_SCRIPT_URL = FINNOMY_SCRIPT_URL;
 
     // 1. CLIENT CONNECT FORM
     const inputName = document.getElementById('inputName');
@@ -437,7 +526,7 @@ function initFinNomyModals() {
                     service2: selectedServices[1] || '',
                     service3: selectedServices[2] || '',
                     description: document.getElementById('partnerIntro').value.trim(),
-                    formType: 'Partner Application'
+                    formType: 'Partner'
                 };
 
                 const originalBtnText = btnPartnerSubmit.textContent;

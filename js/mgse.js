@@ -552,7 +552,7 @@ function renderMgseGoals() {
                     <div style="flex: 1;">
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <div style="width: 12px; height: 12px; border-radius: 50%; background: ${g.color || '#94a3b8'};"></div>
-                            <input type="text" value="${g.name}" onchange="mgseUpdateGoal(${g.id}, 'name', this.value)" style="font-size: 1.15rem; font-weight: 800; color: #1e293b; border: none; border-bottom: 1px dashed #cbd5e1; outline: none; background: transparent; padding-bottom: 2px; width: 180px;">
+                            <input aria-label="Goal name" type="text" value="${g.name}" onchange="mgseUpdateGoal(${g.id}, 'name', this.value)" style="font-size: 1.15rem; font-weight: 800; color: #1e293b; border: none; border-bottom: 1px dashed #cbd5e1; outline: none; background: transparent; padding-bottom: 2px; width: 180px;">
                         </div>
                         <div style="font-size: 0.7rem; font-weight: 700; color: ${priorityColor}; text-transform: uppercase; margin-top: 4px; display: flex; align-items: center; gap: 4px;">
                             ${priorityLabel}
@@ -560,7 +560,7 @@ function renderMgseGoals() {
                         <div style="display: flex; align-items: center; gap: 4px; margin-top: 8px;">
                             <span style="color: #94a3b8; font-size: 0.85rem; font-weight: 600;">Cost: ₹</span>
                             <button onclick="mgseAdjustCost(${g.id}, -10000)" style="width: 24px; height: 24px; border-radius: 4px; border: 1px solid #cbd5e1; background: #fff; color: #64748b; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 800;">-</button>
-                            <input type="text" 
+                            <input aria-label="Goal cost today" type="text" 
                                 value="${new Intl.NumberFormat('en-IN').format(g.cost)}" 
                                 onfocus="this.value = this.value.replace(/,/g, '')"
                                 onblur="mgseUpdateGoal(${g.id}, 'cost', this.value)"
@@ -573,12 +573,12 @@ function renderMgseGoals() {
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 10px;">
-                        <select onchange="mgseUpdateGoal(${g.id}, 'priority', this.value)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid ${priorityColor}; color: ${priorityColor}; background: ${priorityColor}10; font-size: 0.8rem; font-weight: 700; outline: none; appearance: none; cursor: pointer;">
+                        <select aria-label="Goal priority" onchange="mgseUpdateGoal(${g.id}, 'priority', this.value)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid ${priorityColor}; color: ${priorityColor}; background: ${priorityColor}10; font-size: 0.8rem; font-weight: 700; outline: none; appearance: none; cursor: pointer;">
                             <option value="Essential" ${g.priority === 'Essential' ? 'selected' : ''}>Essential</option>
                             <option value="Important" ${g.priority === 'Important' ? 'selected' : ''}>Important</option>
                             <option value="Lifestyle" ${g.priority === 'Lifestyle' ? 'selected' : ''}>Lifestyle</option>
                         </select>
-                        <select onchange="mgseToggleGoal(${g.id})" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; font-size: 0.8rem; cursor: pointer; outline:none; appearance: none;">
+                        <select aria-label="Include this goal" onchange="mgseToggleGoal(${g.id})" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; font-size: 0.8rem; cursor: pointer; outline:none; appearance: none;">
                             <option value="on" ${g.active ? 'selected' : ''}>Active</option>
                             <option value="off" ${!g.active ? 'selected' : ''}>Paused</option>
                         </select>
@@ -589,7 +589,7 @@ function renderMgseGoals() {
                 <div style="display: flex; gap: 30px; margin-bottom: 15px;">
                     <div style="flex: 1;">
                         <label style="display: block; font-size: 0.85rem; color: #64748b; margin-bottom: 5px;">Time Horizon: <strong style="color: #334155;">${g.years} Years</strong></label>
-                        <input type="range" class="sip-range" min="1" max="40" value="${g.years}" oninput="mgseUpdateGoal(${g.id}, 'years', this.value)" style="width: 100%">
+                        <input aria-label="Years to goal" type="range" class="sip-range" min="1" max="40" value="${g.years}" oninput="mgseUpdateGoal(${g.id}, 'years', this.value)" style="width: 100%">
                     </div>
                     <div style="flex: 1; text-align: right;">
                         <span style="display: block; font-size: 0.8rem; color: #64748b; text-transform: uppercase;">Future Inflated Target</span>

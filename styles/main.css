@@ -2823,14 +2823,14 @@ select[multiple] {
 }
 
 /* Desktop: Open on hover */
-@media (min-width: 769px) {
+@media (min-width: 1025px) {
     .dropdown:hover .dropdown-menu {
         display: block;
     }
 }
 
 /* Mobile: Default hidden, display block when 'active' */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .dropdown-menu {
         position: static;
         background-color: transparent;

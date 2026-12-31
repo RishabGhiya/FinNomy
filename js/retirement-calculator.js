@@ -48,25 +48,52 @@ const shortFmt = (n) => {
     return '₹' + (n / 1000).toFixed(0) + ' k';
 };
 
+// Clears old answers and says what to correct
+function showRetirementProblem(message) {
+    ['retResHeroCorpus', 'retResTotalCorpus', 'retResFutureExp', 'retResRequiredSIP', 'retResProjSavings',
+        'retResGap', 'retResTotalInvested', 'retResEstReturns', 'retDonutValue'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = '—';
+    });
+    const hvForm = document.getElementById('retResHvForm');
+    const normalRes = document.getElementById('retResNormalState');
+    const donut = document.getElementById('retDonut');
+    const note = document.getElementById('retGoalAnalysis');
+    if (hvForm) hvForm.style.display = 'none';
+    if (normalRes) normalRes.style.display = 'block';
+    if (donut) donut.style.background = '#E2E8F0';
+    if (note) note.innerHTML = `<strong style="color: #dc2626;">${message}</strong>`;
+}
+
 // Main Retirement Calculation Engine
 window.calculateRetirement = function() {
+    const num = (id, fallback) => {
+        const el = document.getElementById(id);
+        const v = parseFloat(el ? el.value : '');
+        return isNaN(v) ? fallback : v;
+    };
     // 1. Read Inputs
-    const age = parseFloat(document.getElementById('retInputAge').value) || 30;
-    const plannedRetAge = parseFloat(document.getElementById('retInputRetireAge').value) || 60;
-    const expenses = parseFloat(document.getElementById('retInputExpenses').value) || 50000;
-    const savings = parseFloat(document.getElementById('retInputSavings').value) || 0;
-    const preROI = (parseFloat(document.getElementById('retInputPreROI').value) || 12) / 100;
-    const postROI = (parseFloat(document.getElementById('retInputPostROI').value) || 8) / 100;
-    const lifeExpectancy = parseFloat(document.getElementById('retInputLife').value) || 85;
+    const age = num('retInputAge', 30);
+    const plannedRetAge = num('retInputRetireAge', 60);
+    const expenses = num('retInputExpenses', 50000);
+    const savings = num('retInputSavings', 0);
+    const preROI = num('retInputPreROI', 12) / 100;
+    const postROI = num('retInputPostROI', 8) / 100;
+    const lifeExpectancy = num('retInputLife', 85);
 
     const isInflationOn = document.getElementById('retCheckInflation') ? document.getElementById('retCheckInflation').checked : true;
-    const inflation = isInflationOn ? ((parseFloat(document.getElementById('retInputInflation').value) || 6) / 100) : 0;
+    const inflation = isInflationOn ? (num('retInputInflation', 6) / 100) : 0;
 
     const hasStepUp = document.getElementById('retCheckStepUp') ? document.getElementById('retCheckStepUp').checked : true;
-    const stepUpRate = (parseFloat(document.getElementById('retInputStepUp').value) || 10) / 100;
+    const stepUpRate = num('retInputStepUp', 10) / 100;
 
     // Validation Guard
-    if (plannedRetAge <= age || lifeExpectancy <= plannedRetAge) {
+    if (plannedRetAge <= age) {
+        showRetirementProblem('Your retirement age must be more than your current age.');
+        return;
+    }
+    if (lifeExpectancy <= plannedRetAge) {
+        showRetirementProblem('Life expectancy must be more than your retirement age.');
         return;
     }
 
@@ -131,7 +158,9 @@ window.calculateRetirement = function() {
             }
         } else {
             // Flat SIP standard compounding
-            requiredSIP = gap * (r_pre_monthly / (Math.pow(1 + r_pre_monthly, n_pre_months) - 1)) / (1 + r_pre_monthly);
+            requiredSIP = r_pre_monthly === 0
+                ? gap / n_pre_months
+                : gap * (r_pre_monthly / (Math.pow(1 + r_pre_monthly, n_pre_months) - 1)) / (1 + r_pre_monthly);
             totalInvestedSip = requiredSIP * n_pre_months;
         }
     }
@@ -263,48 +292,7 @@ window.sendDashboardReport = function(calcTypeRaw) {
         inputs_display: "block"
     };
 
-    if (typeof emailjs !== 'undefined') {
-        emailjs.send("service_x9r8z68", "template_qvh28v8", calculatorData)
-            .then(() => {
-                btn.innerHTML = "✅ Report Dispatched!";
-                btn.style.background = "#059669";
-                if (feedback) {
-                    feedback.style.display = 'block';
-                    feedback.style.color = '#059669';
-                    feedback.innerText = "✅ Report sent successfully! Check your inbox.";
-                }
-                setTimeout(() => {
-                    btn.disabled = false;
-                    btn.innerHTML = originalText;
-                    btn.style.background = "";
-                }, 5000);
-            })
-            .catch((err) => {
-                console.error("EmailJS error:", err);
-                btn.disabled = false;
-                btn.innerHTML = originalText;
-                if (feedback) {
-                    feedback.style.display = 'block';
-                    feedback.style.color = '#dc2626';
-                    feedback.innerText = "Dispatch failed. Please check your connection and try again.";
-                }
-            });
-    } else {
-        setTimeout(() => {
-            btn.innerHTML = "✅ Report Dispatched!";
-            btn.style.background = "#059669";
-            if (feedback) {
-                feedback.style.display = 'block';
-                feedback.style.color = '#059669';
-                feedback.innerText = "✅ Report sent successfully! Check your inbox.";
-            }
-            setTimeout(() => {
-                btn.disabled = false;
-                btn.innerHTML = originalText;
-                btn.style.background = "";
-            }, 5000);
-        }, 1000);
-    }
+    window.finnomySendReport(calculatorData, btn, feedback, originalText);
 };
 
 // High Value Form Submission
@@ -321,35 +309,20 @@ window.submitRetHvForm = function() {
     }
 
     const btn = document.getElementById('btnRetHvSubmit');
+    const btnLabel = btn ? btn.innerText : '';
     if (btn) {
         btn.disabled = true;
         btn.innerText = "Sending Consultation Request...";
     }
 
-    if (typeof emailjs !== 'undefined') {
-        const data = {
-            user_name: name,
-            user_email: email,
-            user_phone: mobile,
-            service_name: "Private Wealth Retirement Planning",
-            message: document.getElementById('retHvDesc') ? document.getElementById('retHvDesc').value : ""
-        };
-        emailjs.send("service_x9r8z68", "template_qvh28v8", data)
-            .then(() => {
-                if (successMsg) successMsg.style.display = 'block';
-                if (btn) btn.innerText = "✅ Request Received";
-            })
-            .catch(() => {
-                if (successMsg) {
-                    successMsg.style.display = 'block';
-                    successMsg.innerText = "✅ Request recorded. Our private wealth manager will contact you shortly.";
-                }
-                if (btn) btn.innerText = "✅ Request Received";
-            });
-    } else {
-        if (successMsg) successMsg.style.display = 'block';
-        if (btn) btn.innerText = "✅ Request Received";
-    }
+    window.finnomySendConsultation({
+        name: name,
+        company: document.getElementById('retHvCompany') ? document.getElementById('retHvCompany').value.trim() : '',
+        email: email,
+        mobile: mobile,
+        service: 'Private Wealth Retirement Planning',
+        description: document.getElementById('retHvDesc') ? document.getElementById('retHvDesc').value.trim() : ''
+    }, btn, successMsg, btnLabel);
 };
 
 // FAQ Accordion Toggle
@@ -433,6 +406,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Mobile Navigation Hamburger Logic
+    // Tools and footer dropdowns on phones and tablets
+    document.querySelectorAll('.dropdown .nav-link-tools, .footer-dropdown > span').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024) {
+                e.preventDefault();
+                toggle.parentElement.classList.toggle('active');
+            }
+        });
+    });
+
     const hamburger = document.getElementById('mobile-menu-btn');
     const navLinks = document.getElementById('nav-links');
     if (hamburger && navLinks) {
@@ -440,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
             navLinks.classList.toggle('active');
         });
 
-        navLinks.querySelectorAll('a').forEach(link => {
+        navLinks.querySelectorAll('a:not(.nav-link-tools)').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
             });

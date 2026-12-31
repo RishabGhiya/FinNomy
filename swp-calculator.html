@@ -17,25 +17,25 @@
         content="Free SWP Calculator with Annual Step-Up & Inflation Adjustment. Plan tax-efficient monthly pension income, simulate capital longevity, and calculate exact dual cash flow requirements on FinNomy.">
     <meta name="keywords"
         content="SWP calculator with annual step up, SWP calculator inflation adjusted, systematic withdrawal plan calculator India, mutual fund swp calculator, retirement monthly income calculator, pension swp planner, capital longevity calculator">
-    <link rel="canonical" href="https://finnomy.com/swp-calculator.html">
+    <link rel="canonical" href="https://www.finnomy.com/swp-calculator.html">
     <link rel="icon" type="image/png" href="assets/logo-nav.png">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://finnomy.com/swp-calculator.html">
+    <meta property="og:url" content="https://www.finnomy.com/swp-calculator.html">
     <meta property="og:title" content="SWP Calculator with Step-Up & Inflation | FinNomy™">
     <meta property="og:description"
         content="Plan sustainable monthly pension income with real-world accuracy. Factor in annual lifestyle inflation, portfolio growth, and capital preservation.">
-    <meta property="og:image" content="https://finnomy.com/assets/logo-nav.png">
+    <meta property="og:image" content="https://www.finnomy.com/assets/logo-nav.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://finnomy.com/swp-calculator.html">
+    <meta property="twitter:url" content="https://www.finnomy.com/swp-calculator.html">
     <meta property="twitter:title" content="SWP Calculator with Step-Up & Inflation | FinNomy™">
     <meta property="twitter:description"
         content="Calculate mutual fund regular cashflows, capital depletion timeline, and your exact required starting corpus on FinNomy.">
-    <meta property="twitter:image" content="https://finnomy.com/assets/logo-nav.png">
+    <meta property="twitter:image" content="https://www.finnomy.com/assets/logo-nav.png">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -43,7 +43,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "FinNomy SWP Calculator with Step-Up & Inflation",
-      "url": "https://finnomy.com/swp-calculator.html",
+      "url": "https://www.finnomy.com/swp-calculator.html",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "offers": {
@@ -111,19 +111,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://finnomy.com/"
+          "item": "https://www.finnomy.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Calculators",
-          "item": "https://finnomy.com/calculators.html"
+          "item": "https://www.finnomy.com/calculators.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "SWP Calculator",
-          "item": "https://finnomy.com/swp-calculator.html"
+          "item": "https://www.finnomy.com/swp-calculator.html"
         }
       ]
     }
@@ -137,7 +137,7 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script type="text/javascript">
         (function() {
-            emailjs.init("VlUqN_706wT8-7gS9");
+            emailjs.init("7K1hu5g_of5UBHzaG");
         })();
     </script>
 </head>
@@ -473,7 +473,7 @@
                                         <input type="number" id="swpInputInvestment" class="swp-number-input" value="2000000" min="500000" max="10000000" step="50000">
                                     </div>
                                 </div>
-                                <input type="range" id="swpRangeInvestment" min="500000" max="10000000" step="50000" value="2000000" class="swp-range">
+                                <input aria-label="Total Investment (Starting Corpus)" type="range" id="swpRangeInvestment" min="500000" max="10000000" step="50000" value="2000000" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>₹5 Lakhs</span>
                                     <span>₹1 Crore+</span>
@@ -489,7 +489,7 @@
                                         <input type="number" id="swpInputWithdrawal" class="swp-number-input" value="15000" min="5000" max="150000" step="500">
                                     </div>
                                 </div>
-                                <input type="range" id="swpRangeWithdrawal" min="5000" max="150000" step="500" value="15000" class="swp-range">
+                                <input aria-label="Monthly Withdrawal" type="range" id="swpRangeWithdrawal" min="5000" max="150000" step="500" value="15000" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>₹5,000</span>
                                     <span>₹1.5 Lakhs+</span>
@@ -505,7 +505,7 @@
                                         <span class="unit-symbol">%</span>
                                     </div>
                                 </div>
-                                <input type="range" id="swpRangeRate" min="1" max="30" step="0.5" value="10" class="swp-range">
+                                <input aria-label="Expected Return (p.a)" type="range" id="swpRangeRate" min="1" max="30" step="0.5" value="10" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>1%</span>
                                     <span>30%</span>
@@ -521,7 +521,7 @@
                                         <span class="unit-symbol">Yrs</span>
                                     </div>
                                 </div>
-                                <input type="range" id="swpRangeYears" min="1" max="40" step="1" value="20" class="swp-range">
+                                <input aria-label="Time Period (Years)" type="range" id="swpRangeYears" min="1" max="40" step="1" value="20" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>1 Yr</span>
                                     <span>40 Yrs</span>
@@ -544,7 +544,7 @@
                                         <span class="unit-symbol">Yrs</span>
                                     </div>
                                 </div>
-                                <input type="range" id="swpAdvRangeTime" min="1" max="40" step="1" value="10" class="swp-range">
+                                <input aria-label="Time Horizon (Years)" type="range" id="swpAdvRangeTime" min="1" max="40" step="1" value="10" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>1 Yr</span>
                                     <span>40 Yrs</span>
@@ -560,7 +560,7 @@
                                         <input type="number" id="swpAdvInputGoal" class="swp-number-input" value="10000000" min="100000" max="50000000" step="100000">
                                     </div>
                                 </div>
-                                <input type="range" id="swpAdvRangeGoal" min="100000" max="50000000" step="100000" value="10000000" class="swp-range" style="accent-color: var(--green);">
+                                <input aria-label="Target Goal Amount (Corpus)" type="range" id="swpAdvRangeGoal" min="100000" max="50000000" step="100000" value="10000000" class="swp-range" style="accent-color: var(--green);">
                                 <div class="swp-range-labels">
                                     <span>₹1 Lakh</span>
                                     <span>₹5 Crores+</span>
@@ -576,7 +576,7 @@
                                         <input type="number" id="swpAdvInputWithdrawal" class="swp-number-input" value="1200000" min="100000" max="3000000" step="10000">
                                     </div>
                                 </div>
-                                <input type="range" id="swpAdvRangeWithdrawal" min="100000" max="3000000" step="10000" value="1200000" class="swp-range">
+                                <input aria-label="Annual Withdrawal Amount" type="range" id="swpAdvRangeWithdrawal" min="100000" max="3000000" step="10000" value="1200000" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>₹1 Lakh</span>
                                     <span>₹30 Lakhs</span>
@@ -592,7 +592,7 @@
                                         <input type="number" id="swpAdvInputSavings" class="swp-number-input" value="0" min="0" max="10000000" step="100000">
                                     </div>
                                 </div>
-                                <input type="range" id="swpAdvRangeSavings" min="0" max="10000000" step="100000" value="0" class="swp-range">
+                                <input aria-label="Existing Savings (Lumpsum today)" type="range" id="swpAdvRangeSavings" min="0" max="10000000" step="100000" value="0" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>₹0</span>
                                     <span>₹1 Crore+</span>
@@ -608,7 +608,7 @@
                                         <span class="unit-symbol">%</span>
                                     </div>
                                 </div>
-                                <input type="range" id="swpAdvRangeReturn" min="1" max="30" step="0.5" value="12" class="swp-range">
+                                <input aria-label="Expected Portfolio Return Rate" type="range" id="swpAdvRangeReturn" min="1" max="30" step="0.5" value="12" class="swp-range">
                                 <div class="swp-range-labels">
                                     <span>1%</span>
                                     <span>30%</span>
@@ -632,11 +632,11 @@
                                         <div class="swp-label-row">
                                             <span style="font-size:12px; color:var(--grey); font-weight:600;">Expected Inflation Rate</span>
                                             <div class="swp-amount-wrapper small">
-                                                <input type="number" id="swpAdvInputInflation" class="swp-number-input" value="6" min="1" max="15" step="0.5" style="width: 45px;">
+                                                <input aria-label="Inflation rate (%)" type="number" id="swpAdvInputInflation" class="swp-number-input" value="6" min="1" max="15" step="0.5" style="width: 45px;">
                                                 <span class="unit-symbol">%</span>
                                             </div>
                                         </div>
-                                        <input type="range" id="swpAdvRangeInflation" min="1" max="15" step="0.5" value="6" class="swp-range">
+                                        <input aria-label="Inflation rate (%)" type="range" id="swpAdvRangeInflation" min="1" max="15" step="0.5" value="6" class="swp-range">
                                     </div>
                                 </div>
 
@@ -653,11 +653,11 @@
                                         <div class="swp-label-row">
                                             <span style="font-size:12px; color:var(--grey); font-weight:600;">Annual SIP Increase</span>
                                             <div class="swp-amount-wrapper small">
-                                                <input type="number" id="swpAdvInputStepUpSip" class="swp-number-input" value="10" min="1" max="50" style="width: 45px;">
+                                                <input aria-label="Annual SIP step-up (%)" type="number" id="swpAdvInputStepUpSip" class="swp-number-input" value="10" min="1" max="50" style="width: 45px;">
                                                 <span class="unit-symbol">%</span>
                                             </div>
                                         </div>
-                                        <input type="range" id="swpAdvRangeStepUpSip" min="1" max="50" value="10" class="swp-range">
+                                        <input aria-label="Annual SIP step-up (%)" type="range" id="swpAdvRangeStepUpSip" min="1" max="50" value="10" class="swp-range">
                                     </div>
                                 </div>
 
@@ -674,11 +674,11 @@
                                         <div class="swp-label-row">
                                             <span style="font-size:12px; color:var(--grey); font-weight:600;">Annual SWP Increase</span>
                                             <div class="swp-amount-wrapper small">
-                                                <input type="number" id="swpAdvInputStepUpSwp" class="swp-number-input" value="5" min="1" max="50" style="width: 45px;">
+                                                <input aria-label="Annual SWP step-up (%)" type="number" id="swpAdvInputStepUpSwp" class="swp-number-input" value="5" min="1" max="50" style="width: 45px;">
                                                 <span class="unit-symbol">%</span>
                                             </div>
                                         </div>
-                                        <input type="range" id="swpAdvRangeStepUpSwp" min="1" max="50" value="5" class="swp-range">
+                                        <input aria-label="Annual SWP step-up (%)" type="range" id="swpAdvRangeStepUpSwp" min="1" max="50" value="5" class="swp-range">
                                     </div>
                                 </div>
                             </div>
@@ -701,11 +701,11 @@
                                     <div class="swp-label-row">
                                         <span style="font-size:12px; color:var(--grey); font-weight:600;">Yearly Increase Rate</span>
                                         <div class="swp-amount-wrapper small">
-                                            <input type="number" id="swpInputStepUp" class="swp-number-input" value="5" min="1" max="50" style="width: 45px;">
+                                            <input aria-label="Annual step-up (%)" type="number" id="swpInputStepUp" class="swp-number-input" value="5" min="1" max="50" style="width: 45px;">
                                             <span class="unit-symbol">%</span>
                                         </div>
                                     </div>
-                                    <input type="range" id="swpRangeStepUp" min="1" max="50" value="5" class="swp-range">
+                                    <input aria-label="Annual step-up (%)" type="range" id="swpRangeStepUp" min="1" max="50" value="5" class="swp-range">
                                 </div>
                             </div>
 
@@ -722,11 +722,11 @@
                                     <div class="swp-label-row">
                                         <span style="font-size:12px; color:var(--grey); font-weight:600;">Expected Inflation Rate</span>
                                         <div class="swp-amount-wrapper small">
-                                            <input type="number" id="swpInputInflation" class="swp-number-input" value="6" min="1" max="15" step="0.5" style="width: 45px;">
+                                            <input aria-label="Inflation rate (%)" type="number" id="swpInputInflation" class="swp-number-input" value="6" min="1" max="15" step="0.5" style="width: 45px;">
                                             <span class="unit-symbol">%</span>
                                         </div>
                                     </div>
-                                    <input type="range" id="swpRangeInflation" min="1" max="15" step="0.5" value="6" class="swp-range">
+                                    <input aria-label="Inflation rate (%)" type="range" id="swpRangeInflation" min="1" max="15" step="0.5" value="6" class="swp-range">
                                 </div>
                             </div>
                         </div>
@@ -831,25 +831,25 @@
 
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                                 <div>
-                                    <input type="text" id="swpHvName" class="form-input" placeholder="Your Name *">
+                                    <input aria-label="Your Name" type="text" id="swpHvName" class="form-input" placeholder="Your Name *">
                                 </div>
                                 <div>
-                                    <input type="text" id="swpHvCompany" class="form-input" placeholder="Company (Optional)">
+                                    <input aria-label="Company (Optional)" type="text" id="swpHvCompany" class="form-input" placeholder="Company (Optional)">
                                 </div>
                             </div>
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                                 <div>
-                                    <input type="email" id="swpHvEmail" class="form-input" placeholder="Email Address *">
+                                    <input aria-label="Email Address" type="email" id="swpHvEmail" class="form-input" placeholder="Email Address *">
                                 </div>
                                 <div>
-                                    <input type="tel" id="swpHvMobile" class="form-input" placeholder="Mobile Number *">
+                                    <input aria-label="Mobile Number" type="tel" id="swpHvMobile" class="form-input" placeholder="Mobile Number *">
                                 </div>
                             </div>
                             <div style="margin-bottom: 12px;">
-                                <input type="text" id="swpHvService" class="form-input" value="Planning for Systematic Withdrawal Plan" disabled style="background: #F1F5F9; color: #64748B;">
+                                <input aria-label="Service" type="text" id="swpHvService" class="form-input" value="Planning for Systematic Withdrawal Plan" disabled style="background: #F1F5F9; color: #64748B;">
                             </div>
                             <div style="margin-bottom: 14px;">
-                                <textarea id="swpHvDesc" rows="3" class="form-input" style="height: auto;" placeholder="Any specific requirements or target timeframe?"></textarea>
+                                <textarea aria-label="Any specific requirements or target timeframe?" id="swpHvDesc" rows="3" class="form-input" style="height: auto;" placeholder="Any specific requirements or target timeframe?"></textarea>
                             </div>
                             <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 16px;">
                                 <input type="checkbox" id="swpHvPrivacy" style="margin-top: 4px;">
@@ -879,16 +879,16 @@
                             <p class="lc-desc">Get a detailed PDF copy of your SWP cash flow projection, step-up payout schedule, and capital longevity analysis sent directly to your inbox.</p>
                             <div style="display: flex; flex-direction: column; gap: 10px;">
                                 <div class="lc-form-group">
-                                    <input type="text" id="lcName-SWP" class="form-input" placeholder="Your Full Name" required>
+                                    <input aria-label="Your Full Name" type="text" id="lcName-SWP" class="form-input" placeholder="Your Full Name" required>
                                     <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Name required</span>
                                 </div>
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                                     <div class="lc-form-group">
-                                        <input type="email" id="lcEmail-SWP" class="form-input" placeholder="Email Address" required>
+                                        <input aria-label="Email Address" type="email" id="lcEmail-SWP" class="form-input" placeholder="Email Address" required>
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Valid email required</span>
                                     </div>
                                     <div class="lc-form-group">
-                                        <input type="tel" id="lcPhone-SWP" class="form-input" placeholder="Mobile Number (10 Digits)" maxlength="10" pattern="[0-9]{10}" required>
+                                        <input aria-label="Mobile Number (10 Digits)" type="tel" id="lcPhone-SWP" class="form-input" placeholder="Mobile Number (10 Digits)" maxlength="10" pattern="[0-9]{10}" required>
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">10-digit number required</span>
                                     </div>
                                 </div>
@@ -1144,7 +1144,7 @@
                                     </svg>
                                 </a>
 
-                                <a href="http://linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank"
+                                <a href="https://www.linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank"
                                     rel="noopener noreferrer">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                         fill="white">
@@ -1159,7 +1159,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2025 FinNomy™. All rights reserved.</p>
+                <p>&copy; 2026 FinNomy™. All rights reserved.</p>
                 <p>Certain services, including auditing, certifications, valuation, investment advisory, and other
                     regulated activities, are performed exclusively by qualified professionals who hold the necessary
                     licenses, registrations, or statutory approvals under applicable laws.</p>
@@ -1189,19 +1189,19 @@
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Full Name*</label>
-                            <input type="text" id="inputName" class="form-input" placeholder="Your Name" required>
+                            <input aria-label="Full Name" type="text" id="inputName" class="form-input" placeholder="Your Name" required>
                             <span class="error-message">Name is required</span>
                         </div>
                         <div>
                             <label class="form-label">Company</label>
-                            <input type="text" id="inputCompany" class="form-input" placeholder="Company Name">
+                            <input aria-label="Company" type="text" id="inputCompany" class="form-input" placeholder="Company Name">
                         </div>
                     </div>
 
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Email*</label>
-                            <input type="email" id="inputEmail" class="form-input" placeholder="name@example.com"
+                            <input aria-label="Email" type="email" id="inputEmail" class="form-input" placeholder="name@example.com"
                                 required>
                             <span class="error-message">Enter a valid email</span>
                         </div>
@@ -1209,7 +1209,7 @@
                             <label class="form-label">Mobile Number*</label>
                             <div class="input-group">
                                 <span class="prefix-box">+91</span>
-                                <input type="tel" id="inputMobile" class="form-input" placeholder="9876543210"
+                                <input aria-label="Mobile Number" type="tel" id="inputMobile" class="form-input" placeholder="9876543210"
                                     maxlength="10" required>
                             </div>
                             <span class="error-message" style="margin-top: -1.2rem; margin-bottom: 1.2rem;">Mobile is
@@ -1220,18 +1220,18 @@
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Social Media Link</label>
-                            <input type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
+                            <input aria-label="Social Media Link" type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
                         </div>
                         <div>
                             <label class="form-label">Website URL</label>
-                            <input type="url" class="form-input" placeholder="https://...">
+                            <input aria-label="Website URL" type="url" class="form-input" placeholder="https://...">
                         </div>
                     </div>
 
                     <!-- Section B: Services Required -->
                     <label class="form-label" style="margin-top: 1rem;">Service Required*</label>
                     <div style="margin-bottom: 1.5rem;">
-                        <select id="inputService" class="form-input" style="appearance: auto;" required>
+                        <select aria-label="Service Required" id="inputService" class="form-input" style="appearance: auto;" required>
                             <option value="" disabled selected>Select a Service</option>
 
                             <optgroup label="Accounting & Financial Management">
@@ -1271,7 +1271,7 @@
                     <!-- Section C: Description & Submit -->
                     <div style="margin-top: 1.5rem;">
                         <label class="form-label">Brief Description*</label>
-                        <textarea id="inputDescription" class="form-textarea"
+                        <textarea aria-label="Brief Description" id="inputDescription" class="form-textarea"
                             placeholder="Please describe your requirement in detail. The more clearly you explain, the better we can assist you."
                             required></textarea>
                         <span class="error-message">Description is required</span>
@@ -1398,7 +1398,7 @@
                             <div>
                                 <label class="form-label">&nbsp;</label>
                                 <!-- Empty label to align input with adjacent dropdown -->
-                                <input type="text" class="form-input" id="partnerOtherInput"
+                                <input aria-label="Your profession, if Other" type="text" class="form-input" id="partnerOtherInput"
                                     placeholder="Please specify if Other" disabled style="border-color: #ddd;">
                                 <span class="error-message">Please specify your profession</span>
                             </div>

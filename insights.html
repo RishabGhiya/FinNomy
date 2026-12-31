@@ -13,6 +13,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Insights | FinNomy™ - Financial Clarity & Compliance Hub</title>
+    <meta name="description" content="Follow FinNomy Updates on WhatsApp for financial insights, regulatory amendments and compliance news in India.">
+    <link rel="canonical" href="https://www.finnomy.com/insights.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.finnomy.com/insights.html">
+    <meta property="og:title" content="Insights | FinNomy™ - Financial Clarity &amp; Compliance Hub">
+    <meta property="og:description" content="Follow FinNomy Updates on WhatsApp for financial insights, regulatory amendments and compliance news in India.">
+    <meta property="og:image" content="https://www.finnomy.com/assets/logo-nav.png">
     <link rel="icon" type="image/png" href="assets/logo-nav.png">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/insights.css">
@@ -22,6 +29,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
+        body.insights-page { background: #0A1F3A; }
+
         .whatsapp-btn {
             display: inline-flex; 
             align-items: center; 
@@ -50,7 +59,12 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo"><img src="assets/logo-nav.png" alt="FinNomy Logo" class="nav-logo"></a>
-            <ul class="nav-links">
+            <div class="hamburger-menu" id="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About FinNomy</a></li>
                 <li><a href="services.html">Services</a></li>
@@ -63,7 +77,7 @@
                         <li><a href="finnomy-itr-computation.html">ITR Computation Generator</a></li>
                     </ul>
                 </li>
-                <li><a href="https://whatsapp.com/channel/0029Vb8lzAR6BIEeRytmOW3s" target="_blank" class="active">Insights</a></li>
+                <li><a href="https://whatsapp.com/channel/0029Vb8lzAR6BIEeRytmOW3s" target="_blank" rel="noopener" class="active">Insights</a></li>
                 <li><a href="connect_us.html">Connect Us</a></li>
             </ul>
         </div>
@@ -77,16 +91,35 @@
                 Get real-time updates on financial insights, regulatory amendments, and compliance news straight to your WhatsApp.
             </p>
             <div data-aos="fade-up" data-aos-delay="300">
-                <a href="https://whatsapp.com/channel/0029Vb8lzAR6BIEeRytmOW3s" target="_blank" class="whatsapp-btn">
+                <a href="https://whatsapp.com/channel/0029Vb8lzAR6BIEeRytmOW3s" target="_blank" rel="noopener" class="whatsapp-btn">
                     <i class="fab fa-whatsapp" style="font-size: 1.8rem;"></i> Follow the FinNomy Updates channel on WhatsApp
                 </a>
             </div>
         </div>
     </section>
 
+    <footer style="background: #0A1F3A; color: rgba(255,255,255,0.7); text-align: center; padding: 28px 20px; font-size: 14px;">
+        <p style="margin: 0 0 8px;"><a href="mailto:info.finnomy@gmail.com" style="color: inherit;">info.finnomy@gmail.com</a> &middot; <a href="connect_us.html" style="color: inherit;">Connect Us</a></p>
+        <p style="margin: 0;">&copy; 2026 FinNomy&trade;. All rights reserved.</p>
+    </footer>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ duration: 1000, once: true });
+
+        // Phone menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelector('.nav-link-tools').addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024) {
+                e.preventDefault();
+                e.currentTarget.parentElement.classList.toggle('active');
+            }
+        });
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !menuBtn.contains(e.target)) navLinks.classList.remove('active');
+        });
     </script>
 </body>
 

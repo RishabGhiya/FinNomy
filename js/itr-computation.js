@@ -100,14 +100,16 @@ const TaxEngine = {
       newRegime: {
         stdDeductionSalary: 75000,
         stdDeductionFamilyPension: 25000,
-        rebate87ALimit: 700000,
-        rebate87AMax: 25000,
+        rebate87ALimit: 1200000, // Budget 2025: nil tax up to 12L
+        rebate87AMax: 60000,
+        rebateExcludesSpecialRate: true, // Budget 2025: rebate not allowed against special-rate gains
         slabs: [
-          { upTo: 300000, rate: 0.00 },
-          { upTo: 700000, rate: 0.05 },
-          { upTo: 1000000, rate: 0.10 },
-          { upTo: 1200000, rate: 0.15 },
-          { upTo: 1500000, rate: 0.20 },
+          { upTo: 400000, rate: 0.00 },
+          { upTo: 800000, rate: 0.05 },
+          { upTo: 1200000, rate: 0.10 },
+          { upTo: 1600000, rate: 0.15 },
+          { upTo: 2000000, rate: 0.20 },
+          { upTo: 2400000, rate: 0.25 },
           { upTo: Infinity, rate: 0.30 }
         ],
         maxSurchargeRate: 0.25
@@ -137,6 +139,34 @@ const TaxEngine = {
         maxSurchargeRate: 0.37
       }
     }
+  },
+
+  // Capital gains rates changed for sales made on or after 23 July 2024
+  CG_OLD: { stcg111A: 0.15, ltcg112A: 0.10, ltcg112: 0.20 },
+  CG_NEW: { stcg111A: 0.20, ltcg112A: 0.125, ltcg112: 0.125 },
+
+  getCapitalGainRules(rawAy) {
+    const ayKey = this.getAyKey(rawAy);
+    if (ayKey === "2024-25") {
+      return { rates: this.CG_OLD, exempt112A: 100000, hasOldRatePart: false };
+    }
+    return { rates: this.CG_NEW, exempt112A: 125000, hasOldRatePart: ayKey === "2025-26" };
+  },
+
+  getCapitalGainLabels(rawAy) {
+    const rules = this.getCapitalGainRules(rawAy);
+    const pct = (r) => `${+(r * 100).toFixed(1)}%`;
+    const text = (key) => pct(rules.rates[key]) + (rules.hasOldRatePart ? `; ${pct(this.CG_OLD[key])} if sold before 23 Jul 2024` : "");
+    return {
+      stcg111A: `Short-Term Capital Gains u/s 111A (Equity/MF @ ${text("stcg111A")})`,
+      ltcg112A: `Long-Term Capital Gains u/s 112A (Listed Securities above ₹${rules.exempt112A / 100000} Lakh @ ${text("ltcg112A")})`,
+      ltcg112: `Long-Term Capital Gains u/s 112 (Other Assets @ ${text("ltcg112")})`
+    };
+  },
+
+  getStdDeduction(rawAy, regime) {
+    const cfg = this.AY_CONFIGS[this.getAyKey(rawAy)];
+    return (regime === "old" ? cfg.oldRegime : cfg.newRegime).stdDeductionSalary;
   },
 
   getAyKey(rawAy) {
@@ -181,41 +211,41 @@ const TaxEngine = {
     return { totalTax: Math.round(totalTax), slabBreakdown };
   },
 
-  computeSurcharge(normalTax, specialTax, totalTaxableIncome, maxRate = 0.37) {
-    const totalTax = normalTax + specialTax;
-    let surchargeRate = 0;
-    let threshold = 0;
+  computeSurcharge(normalTax, specialTax, totalTaxableIncome, maxRate = 0.37, normalIncome = 0, slabs = null) {
+    const tiers = [
+      { over: 5000000, rate: 0.10 },
+      { over: 10000000, rate: 0.15 },
+      { over: 20000000, rate: Math.min(0.25, maxRate) },
+      { over: 50000000, rate: Math.min(0.37, maxRate) }
+    ];
+    let tier = -1;
+    tiers.forEach((t, i) => { if (totalTaxableIncome > t.over) tier = i; });
+    if (tier < 0) return { surcharge: 0, marginalRelief: 0, surchargeRate: 0 };
 
-    if (totalTaxableIncome > 50000000) {
-      surchargeRate = Math.min(0.37, maxRate);
-      threshold = 50000000;
-    } else if (totalTaxableIncome > 20000000) {
-      surchargeRate = Math.min(0.25, maxRate);
-      threshold = 20000000;
-    } else if (totalTaxableIncome > 10000000) {
-      surchargeRate = 0.15;
-      threshold = 10000000;
-    } else if (totalTaxableIncome > 5000000) {
-      surchargeRate = 0.10;
-      threshold = 5000000;
-    }
+    // Surcharge on special-rate capital gains is capped at 15%
+    const surchargeOn = (normal, special, rate) => normal * rate + special * Math.min(rate, 0.15);
 
-    if (surchargeRate === 0) return { surcharge: 0, marginalRelief: 0, surchargeRate: 0 };
+    const { over: threshold, rate: surchargeRate } = tiers[tier];
+    const rawSurcharge = surchargeOn(normalTax, specialTax, surchargeRate);
 
-    let rawSurcharge = totalTax * surchargeRate;
-    let marginalRelief = 0;
-    if (threshold > 0) {
-      const extraIncome = totalTaxableIncome - threshold;
-      const taxAtThreshold = totalTax * (threshold / totalTaxableIncome);
-      const maxAllowableTotal = taxAtThreshold + extraIncome;
-      const currentTotal = totalTax + rawSurcharge;
-      if (currentTotal > maxAllowableTotal) {
-        marginalRelief = Math.max(0, currentTotal - maxAllowableTotal);
-      }
-    }
+    // Marginal relief: tax plus surcharge may not exceed what is payable at the
+    // threshold by more than the income earned above it.
+    const extraIncome = totalTaxableIncome - threshold;
+    const cutNormal = Math.min(extraIncome, normalIncome);
+    const cutSpecial = extraIncome - cutNormal;
+    const specialIncome = Math.max(0, totalTaxableIncome - normalIncome);
+    const normalAt = slabs ? this.computeSlabTax(normalIncome - cutNormal, slabs).totalTax : normalTax;
+    const specialAt = specialIncome > 0 ? specialTax * (1 - cutSpecial / specialIncome) : 0;
+    const rateBelow = tier > 0 ? tiers[tier - 1].rate : 0;
+    const payableAtThreshold = normalAt + specialAt + surchargeOn(normalAt, specialAt, rateBelow);
 
-    const effectiveSurcharge = Math.max(0, rawSurcharge - marginalRelief);
-    return { surcharge: effectiveSurcharge, marginalRelief, surchargeRate: Math.round(surchargeRate * 100) };
+    const excess = (normalTax + specialTax + rawSurcharge) - (payableAtThreshold + extraIncome);
+    const marginalRelief = Math.round(Math.min(rawSurcharge, Math.max(0, excess)));
+    return {
+      surcharge: Math.round(rawSurcharge) - marginalRelief,
+      marginalRelief,
+      surchargeRate: Math.round(surchargeRate * 100)
+    };
   },
 
   compute(incomeInput, deductionsInput, taxesPaidInput, options = {}) {
@@ -366,37 +396,51 @@ const TaxEngine = {
 
     const { totalTax: normalTax, slabBreakdown } = this.computeSlabTax(normalTaxableIncome, slabs);
 
-    const taxSTCG111A = Math.round(stcg111A * 0.15);
-    const ltcg112AExemption = 100000;
-    const taxLTCG112A = Math.round(Math.max(0, ltcg112A - ltcg112AExemption) * 0.10);
-    const taxLTCG112 = Math.round(ltcg112 * 0.20);
+    const cgRules = this.getCapitalGainRules(ayKey);
+    const cgOld = this.CG_OLD;
+    // Part of each gain sold before 23 July 2024 (only matters for AY 2025-26)
+    const oldPart = (value, total) => cgRules.hasOldRatePart ? Math.min(total, Math.max(0, Number(value) || 0)) : 0;
+    const stcg111AOld = oldPart(incomeInput.capitalGainsSTCG111AOld, stcg111A);
+    const ltcg112AOld = oldPart(incomeInput.capitalGainsLTCG112AOld, ltcg112A);
+    const ltcg112Old = oldPart(incomeInput.capitalGainsLTCG112Old, ltcg112);
+
+    const taxSTCG111A = Math.round((stcg111A - stcg111AOld) * cgRules.rates.stcg111A + stcg111AOld * cgOld.stcg111A);
+    // The yearly 112A exemption is used against the higher-taxed part first
+    const ltcg112ANew = ltcg112A - ltcg112AOld;
+    const exemptNew = Math.min(cgRules.exempt112A, ltcg112ANew);
+    const exemptOld = Math.min(cgRules.exempt112A - exemptNew, ltcg112AOld);
+    const taxLTCG112A = Math.round((ltcg112ANew - exemptNew) * cgRules.rates.ltcg112A + (ltcg112AOld - exemptOld) * cgOld.ltcg112A);
+    const taxLTCG112 = Math.round((ltcg112 - ltcg112Old) * cgRules.rates.ltcg112 + ltcg112Old * cgOld.ltcg112);
     const specialTaxTotal = taxSTCG111A + taxLTCG112A + taxLTCG112;
 
     const grossTaxBeforeRebate = normalTax + specialTaxTotal;
 
-    // 10. 87A Rebate & Marginal Relief
+    // 10. 87A Rebate & Marginal Relief (never allowed against tax u/s 112A)
+    const rebatableTax = (regime === "new" && ayConfig.newRegime.rebateExcludesSpecialRate)
+      ? normalTax
+      : grossTaxBeforeRebate - taxLTCG112A;
     let rebate87A = 0;
     if (regime === "new") {
       if (totalIncome <= ayConfig.newRegime.rebate87ALimit) {
-        rebate87A = Math.min(grossTaxBeforeRebate, ayConfig.newRegime.rebate87AMax);
-      } else if (totalIncome > ayConfig.newRegime.rebate87ALimit) {
+        rebate87A = Math.min(rebatableTax, ayConfig.newRegime.rebate87AMax);
+      } else {
         const excessIncome = totalIncome - ayConfig.newRegime.rebate87ALimit;
-        if (grossTaxBeforeRebate > excessIncome) {
-          rebate87A = grossTaxBeforeRebate - excessIncome;
+        if (rebatableTax > excessIncome) {
+          rebate87A = rebatableTax - excessIncome;
         }
       }
     } else {
       if (totalIncome <= ayConfig.oldRegime.rebate87ALimit) {
-        rebate87A = Math.min(grossTaxBeforeRebate, ayConfig.oldRegime.rebate87AMax);
+        rebate87A = Math.min(rebatableTax, ayConfig.oldRegime.rebate87AMax);
       }
     }
-    rebate87A = Math.round(Math.min(grossTaxBeforeRebate, Math.max(0, rebate87A)));
+    rebate87A = Math.round(Math.max(0, rebate87A));
 
     const taxAfterRebate = Math.max(0, grossTaxBeforeRebate - rebate87A);
 
     // 11. Surcharge
     const maxSurchargeRate = regime === "new" ? ayConfig.newRegime.maxSurchargeRate : ayConfig.oldRegime.maxSurchargeRate;
-    const { surcharge, marginalRelief, surchargeRate } = this.computeSurcharge(normalTax, specialTaxTotal, totalIncome, maxSurchargeRate);
+    const { surcharge, marginalRelief, surchargeRate } = this.computeSurcharge(normalTax, specialTaxTotal, totalIncome, maxSurchargeRate, normalTaxableIncome, slabs);
 
     // 12. Cess @ 4%
     const cess = Math.round((taxAfterRebate + surcharge) * 0.04);
@@ -1658,7 +1702,7 @@ const FinnomyItrApp = {
     }
   },
 
-  getFinancialYear(ay) {FinancialYear(ay) {
+  getFinancialYear(ay) {
     if (!ay) return "2024-25";
     const m = String(ay).match(/^(\d{4})-(\d{2,4})$/);
     if (m) {
@@ -1789,7 +1833,7 @@ const FinnomyItrApp = {
             </div>
             <div class="field-row">
               <label for="rev_salaryStdDed">Standard Deduction u/s 16(ia):</label>
-              <input type="number" id="rev_salaryStdDed" class="calc-trigger" value="${inc.salaryStdDeduction || (inc.salaryGross > 0 ? 50000 : 0)}">
+              <input type="number" id="rev_salaryStdDed" class="calc-trigger" value="${inc.salaryStdDeduction || (inc.salaryGross > 0 ? TaxEngine.getStdDeduction(ay, this.currentRegime) : 0)}">
             </div>
             <div class="field-row">
               <label for="rev_salaryProfTax">Professional Tax u/s 16(iii):</label>
@@ -1847,7 +1891,7 @@ const FinnomyItrApp = {
           </div>
           <div class="review-head-body">
             <div class="field-row">
-              <label for="rev_stcg111A">Short-Term Capital Gains u/s 111A (Equity/MF @ 15%):</label>
+              <label for="rev_stcg111A">Short-Term Capital Gains u/s 111A:</label>
               <input type="number" id="rev_stcg111A" class="calc-trigger" value="${inc.capitalGainsSTCG111A || 0}">
             </div>
             <div class="field-row">
@@ -1855,12 +1899,27 @@ const FinnomyItrApp = {
               <input type="number" id="rev_stcgNormal" class="calc-trigger" value="${inc.capitalGainsSTCGNormal || 0}">
             </div>
             <div class="field-row">
-              <label for="rev_ltcg112A">Long-Term Capital Gains u/s 112A (Listed Securities @ 10% on > 1L):</label>
+              <label for="rev_ltcg112A">Long-Term Capital Gains u/s 112A:</label>
               <input type="number" id="rev_ltcg112A" class="calc-trigger" value="${inc.capitalGainsLTCG112A || 0}">
             </div>
             <div class="field-row">
-              <label for="rev_ltcg112">Long-Term Capital Gains u/s 112 (Other Assets @ 20%):</label>
+              <label for="rev_ltcg112">Long-Term Capital Gains u/s 112:</label>
               <input type="number" id="rev_ltcg112" class="calc-trigger" value="${inc.capitalGainsLTCG112 || 0}">
+            </div>
+            <div id="cgOldRateBox" style="display:none;">
+              <p style="font-size:12.5px; color:var(--grey); margin:10px 0 8px;">Tax rates changed on 23 July 2024. If you sold anything before that date, enter that part of each gain here.</p>
+              <div class="field-row">
+                <label for="rev_stcg111AOld">Of the 111A gains, sold before 23 Jul 2024:</label>
+                <input type="number" id="rev_stcg111AOld" class="calc-trigger" value="0" min="0">
+              </div>
+              <div class="field-row">
+                <label for="rev_ltcg112AOld">Of the 112A gains, sold before 23 Jul 2024:</label>
+                <input type="number" id="rev_ltcg112AOld" class="calc-trigger" value="0" min="0">
+              </div>
+              <div class="field-row">
+                <label for="rev_ltcg112Old">Of the 112 gains, sold before 23 Jul 2024:</label>
+                <input type="number" id="rev_ltcg112Old" class="calc-trigger" value="0" min="0">
+              </div>
             </div>
           </div>
         </div>
@@ -1966,9 +2025,32 @@ const FinnomyItrApp = {
     this.updateLiveReviewSummary();
   },
 
+  // Keeps the capital gains labels and date split in step with the assessment year
+  syncCapitalGainFields(ay) {
+    const labels = TaxEngine.getCapitalGainLabels(ay);
+    Object.keys(labels).forEach(key => {
+      const el = document.querySelector(`label[for="rev_${key}"]`);
+      if (el) el.innerText = labels[key] + ":";
+    });
+    const box = document.getElementById("cgOldRateBox");
+    if (box) box.style.display = TaxEngine.getCapitalGainRules(ay).hasOldRatePart ? "block" : "none";
+  },
+
+  // The standard deduction differs by regime: move it along when it was left at the default
+  switchRegime(regime) {
+    const el = document.getElementById("rev_salaryStdDed");
+    const ayEl = document.getElementById("rev_ay");
+    const ay = ayEl ? ayEl.value : "";
+    if (el && parseFloat(el.value) === TaxEngine.getStdDeduction(ay, this.currentRegime)) {
+      el.value = TaxEngine.getStdDeduction(ay, regime);
+    }
+    this.currentRegime = regime;
+  },
+
   updateLiveReviewSummary() {
     try {
       const { hdr, inc, ded, tax } = this.getReviewValues();
+      this.syncCapitalGainFields(hdr.assessmentYear);
       const computed = TaxEngine.compute(inc, ded, tax, { assessmentYear: hdr.assessmentYear, regime: this.currentRegime });
       const gtiEl = document.getElementById("disp_live_gti");
       const dedEl = document.getElementById("disp_live_ded");
@@ -1998,21 +2080,21 @@ const FinnomyItrApp = {
 
     if (toggleNew && toggleOld) {
       toggleNew.addEventListener("click", () => {
-        this.currentRegime = "new";
+        this.switchRegime("new");
         toggleNew.classList.add("active");
         toggleOld.classList.remove("active");
         this.updateLiveReviewSummary();
       });
 
       toggleOld.addEventListener("click", () => {
-        this.currentRegime = "old";
+        this.switchRegime("old");
         toggleOld.classList.add("active");
         toggleNew.classList.remove("active");
         this.updateLiveReviewSummary();
       });
     }
 
-    const triggers = document.querySelectorAll(".calc-trigger");
+    const triggers = document.querySelectorAll(".calc-trigger, #rev_ay");
     triggers.forEach(input => {
       input.addEventListener("input", () => this.updateLiveReviewSummary());
     });
@@ -2054,7 +2136,7 @@ const FinnomyItrApp = {
 
     const salaryGross = v("rev_salaryGross");
     const salaryAllowancesExempt = v("rev_salaryExempt");
-    const salaryStdDeduction = v("rev_salaryStdDed") || (salaryGross > 0 ? 50000 : 0);
+    const salaryStdDeduction = v("rev_salaryStdDed") || (salaryGross > 0 ? TaxEngine.getStdDeduction(hdr.assessmentYear, this.currentRegime) : 0);
     const salaryProfessionalTax = v("rev_salaryProfTax");
     const salaryNet = Math.max(0, salaryGross - salaryAllowancesExempt - salaryStdDeduction - salaryProfessionalTax);
 
@@ -2100,6 +2182,9 @@ const FinnomyItrApp = {
       capitalGainsSTCGNormal: stcgNormal,
       capitalGainsLTCG112A: ltcg112A,
       capitalGainsLTCG112: ltcg112,
+      capitalGainsSTCG111AOld: v("rev_stcg111AOld"),
+      capitalGainsLTCG112AOld: v("rev_ltcg112AOld"),
+      capitalGainsLTCG112Old: v("rev_ltcg112Old"),
       capitalGainsTotal: cgTotal,
       otherSourcesSavings: osSavings,
       otherSourcesDeposits: osDeposits,
@@ -2137,6 +2222,7 @@ const FinnomyItrApp = {
 
     const computed = TaxEngine.compute(inc, ded, tax, { assessmentYear: ay, regime });
     const compData = computed.taxComputation;
+    const cgLabels = TaxEngine.getCapitalGainLabels(ay);
     const incData = computed.income;
     const dedData = computed.deductions;
 
@@ -2318,7 +2404,7 @@ const FinnomyItrApp = {
                   rows.push(`
                     <tr class="sub-row">
                       <td style="width:24px;">${idx++}.</td>
-                      <td>Short-Term Capital Gains u/s 111A (Equity/MF @ 15%)</td>
+                      <td>${cgLabels.stcg111A}</td>
                       <td class="num">₹${incData.capitalGainsSTCG111A.toLocaleString('en-IN')}</td>
                     </tr>
                   `);
@@ -2336,7 +2422,7 @@ const FinnomyItrApp = {
                   rows.push(`
                     <tr class="sub-row">
                       <td style="width:24px;">${idx++}.</td>
-                      <td>Long-Term Capital Gains u/s 112A (Listed Securities @ 10% on > ₹1 Lakh)</td>
+                      <td>${cgLabels.ltcg112A}</td>
                       <td class="num">₹${incData.capitalGainsLTCG112A.toLocaleString('en-IN')}</td>
                     </tr>
                   `);
@@ -2345,7 +2431,7 @@ const FinnomyItrApp = {
                   rows.push(`
                     <tr class="sub-row">
                       <td style="width:24px;">${idx++}.</td>
-                      <td>Long-Term Capital Gains u/s 112 (Other Capital Assets @ 20%)</td>
+                      <td>${cgLabels.ltcg112}</td>
                       <td class="num">₹${incData.capitalGainsLTCG112.toLocaleString('en-IN')}</td>
                     </tr>
                   `);

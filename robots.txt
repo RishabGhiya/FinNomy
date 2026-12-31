@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://finnomy.com/sitemap.xml
+Sitemap: https://www.finnomy.com/sitemap.xml

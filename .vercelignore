@@ -1,0 +1,14 @@
+# Kept in the project but not published on the website
+.github
+.vscode
+components
+*.py
+requirements.txt
+insights.json
+test_math.html
+loan_advance.html
+incometax_test.png
+debug_mgse.js
+math_audit.js
+js/temp_toggles.js
+js/amendments.js

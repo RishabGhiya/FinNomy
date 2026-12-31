@@ -7,15 +7,15 @@
   <title>Knomy Personal Finance App | FinNomy™</title>
   <meta name="description" content="Knomy by FinNomy is an Android money app that keeps your bills, bank messages, budgets, investments, loans and shared bills in one place, on your own phone.">
   <meta name="keywords" content="Knomy, FinNomy Knomy, personal finance app India, cashflow calendar, bond interest tracker, split expenses, offline expense tracker">
-  <link rel="canonical" href="https://finnomy.com/knomy.html">
+  <link rel="canonical" href="https://www.finnomy.com/knomy.html">
   <link rel="icon" type="image/png" href="assets/logo-nav.png">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://finnomy.com/knomy.html">
+  <meta property="og:url" content="https://www.finnomy.com/knomy.html">
   <meta property="og:title" content="Knomy Personal Finance App | FinNomy™">
   <meta property="og:description" content="Bills, bank messages, budgets, investments and shared bills in one calm place, on your own phone.">
-  <meta property="og:image" content="https://finnomy.com/assets/knomy/knomy-share-1024x500.png">
+  <meta property="og:image" content="https://www.finnomy.com/assets/knomy/knomy-share-1024x500.png">
 
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/knomy.css">
@@ -284,7 +284,7 @@
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                 </a>
-                <a href="http://linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
                     <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                   </svg>
@@ -318,25 +318,25 @@
           <div class="form-grid">
             <div>
               <label class="form-label">Full Name*</label>
-              <input type="text" id="inputName" class="form-input" placeholder="Your Name" required>
+              <input aria-label="Full Name" type="text" id="inputName" class="form-input" placeholder="Your Name" required>
               <span class="error-message">Name is required</span>
             </div>
             <div>
               <label class="form-label">Company</label>
-              <input type="text" id="inputCompany" class="form-input" placeholder="Company Name">
+              <input aria-label="Company" type="text" id="inputCompany" class="form-input" placeholder="Company Name">
             </div>
           </div>
           <div class="form-grid">
             <div>
               <label class="form-label">Email*</label>
-              <input type="email" id="inputEmail" class="form-input" placeholder="name@example.com" required>
+              <input aria-label="Email" type="email" id="inputEmail" class="form-input" placeholder="name@example.com" required>
               <span class="error-message">Enter a valid email</span>
             </div>
             <div>
               <label class="form-label">Mobile Number*</label>
               <div class="input-group">
                 <span class="prefix-box">+91</span>
-                <input type="tel" id="inputMobile" class="form-input" placeholder="9876543210" maxlength="10" required>
+                <input aria-label="Mobile Number" type="tel" id="inputMobile" class="form-input" placeholder="9876543210" maxlength="10" required>
               </div>
               <span class="error-message" style="margin-top: -1.2rem; margin-bottom: 1.2rem;">Mobile is required</span>
             </div>
@@ -344,16 +344,16 @@
           <div class="form-grid">
             <div>
               <label class="form-label">Social Media Link</label>
-              <input type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
+              <input aria-label="Social Media Link" type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
             </div>
             <div>
               <label class="form-label">Website URL</label>
-              <input type="url" class="form-input" placeholder="https://...">
+              <input aria-label="Website URL" type="url" class="form-input" placeholder="https://...">
             </div>
           </div>
           <label class="form-label" style="margin-top: 1rem;">Service Required*</label>
           <div style="margin-bottom: 1.5rem;">
-            <select id="inputService" class="form-input" style="appearance: auto;" required>
+            <select aria-label="Service Required" id="inputService" class="form-input" style="appearance: auto;" required>
               <option value="" disabled selected>Select a Service</option>
               <optgroup label="Accounting &amp; Financial Management">
                 <option>Accounting &amp; Bookkeeping</option>
@@ -387,7 +387,7 @@
           </div>
           <div style="margin-top: 1.5rem;">
             <label class="form-label">Brief Description*</label>
-            <textarea id="inputDescription" class="form-textarea" placeholder="Please describe your requirement in detail." required></textarea>
+            <textarea aria-label="Brief Description" id="inputDescription" class="form-textarea" placeholder="Please describe your requirement in detail." required></textarea>
             <span class="error-message">Description is required</span>
           </div>
           <div class="consent-container">
@@ -477,7 +477,7 @@
               </div>
               <div>
                 <label class="form-label">&nbsp;</label>
-                <input type="text" class="form-input" id="partnerOtherInput" placeholder="Please specify if Other" disabled style="border-color: #ddd;">
+                <input aria-label="Your profession, if Other" type="text" class="form-input" id="partnerOtherInput" placeholder="Please specify if Other" disabled style="border-color: #ddd;">
                 <span class="error-message">Please specify your profession</span>
               </div>
             </div>

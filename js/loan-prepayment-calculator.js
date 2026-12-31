@@ -13,13 +13,6 @@
  * 8. FAQ Accordion & Tools Carousel Logic
  */
 
-// Initialize EmailJS
-(function () {
-    if (typeof emailjs !== 'undefined') {
-        emailjs.init("VlUqN_706wT8-7gS9");
-    }
-})();
-
 // Dynamic Loan Facts Bank (25+ In-Depth Debt Insights)
 const loanPrepaymentFacts = [
     "Making just 1 extra EMI payment per year can reduce a 20-year home loan by over 3.5 years.",
@@ -100,6 +93,16 @@ function calculateLoanPrepayment() {
             if (leadForm) leadForm.style.display = 'block';
         }
 
+        // Nothing to work out without a loan amount and a tenure
+        if (loanBalance <= 0 || loanTenureMonths <= 0) {
+            updateLoanResultsUI({
+                saved: 0, monthsSaved: 0, principal: 0, oldInterest: 0, newInterest: 0,
+                emi: 0, newEmi: 0, oldTenure: 0, newTenure: 0, charges: 0, isPenaltyOn: false,
+                oldEndDateStr: '—', newEndDateStr: '—', benefitType: benefitType
+            });
+            return;
+        }
+
         // 3. Standard Loan Calculations
         const r = loanRate / 1200; // Monthly Rate
         const n = loanTenureMonths;
@@ -160,7 +163,9 @@ function calculateLoanPrepayment() {
             if (benefitType === 'emi' && balance > 0) {
                 let remainingN = n - monthsElapsed;
                 if (remainingN > 0) {
-                    currentEmi = (balance * r * Math.pow(1 + r, remainingN)) / (Math.pow(1 + r, remainingN) - 1);
+                    currentEmi = r === 0
+                        ? balance / remainingN
+                        : (balance * r * Math.pow(1 + r, remainingN)) / (Math.pow(1 + r, remainingN) - 1);
                     if (isNaN(currentEmi) || !isFinite(currentEmi)) currentEmi = balance;
 
                     if (monthsElapsed === 1) firstReducedEmi = currentEmi;
@@ -336,51 +341,26 @@ window.sendDashboardReport = function (calcTypeRaw) {
     const oldTenure = document.getElementById('loanResOldTenure')?.innerText || '-';
     const newTenure = document.getElementById('loanResNewTenureVal')?.innerText || '-';
 
-    const templateParams = {
-        to_name: nameVal,
-        user_name: nameVal,
-        user_email: emailVal,
-        user_phone: phoneVal,
-        calculator_name: "Loan Prepayment & Debt Optimization Calculator",
-        investment_amount: formatINR(loanBalance),
-        return_rate: loanRate + "% p.a.",
-        time_period: loanTenure + " Months",
-        total_withdrawal: "Surplus Prepayment: " + formatINR(surplus),
-        returns_earned: "Net Interest Saved: " + interestSaved,
-        final_balance: "Smart EMI: " + newEMI + " | Smart Tenure: " + newTenure,
-        summary_details: `Standard EMI: ${oldEMI} | Standard Tenure: ${oldTenure}\nSmart EMI: ${newEMI} | Smart Tenure: ${newTenure}\nTotal Net Interest Saved: ${interestSaved}`
-    };
-
+    const btnLabel = btn ? btn.innerText : 'Send My Report';
     if (btn) {
         btn.disabled = true;
         btn.innerText = 'Sending Report...';
     }
 
-    if (typeof emailjs !== 'undefined') {
-        emailjs.send('service_4hy5p1m', 'template_5qrv9f3', templateParams)
-            .then(function () {
-                if (btn) btn.innerText = 'Report Sent!';
-                if (successMsg) successMsg.style.display = 'block';
-                setTimeout(() => {
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.innerText = 'Send My Report';
-                    }
-                    if (successMsg) successMsg.style.display = 'none';
-                }, 5000);
-            })
-            .catch(function (error) {
-                console.error('EmailJS Error:', error);
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerText = 'Send My Report';
-                }
-                alert('There was an issue sending your report. Please check your details and try again.');
-            });
-    } else {
-        alert('Email service initialized locally. Report simulation dispatched!');
-        if (btn) btn.innerText = 'Send My Report';
-    }
+    window.finnomySendReport({
+        user_name: nameVal,
+        user_email: emailVal,
+        user_phone: phoneVal,
+        calculator_name: "Loan Prepayment & Debt Optimization Calculator",
+        label_1: "Net Interest Saved",
+        val_1: interestSaved,
+        label_2: "Smart EMI",
+        val_2: newEMI,
+        label_3: "Smart Tenure",
+        val_3: newTenure,
+        advisor_fix: `<strong>Loan Summary:</strong><br>Standard EMI: ${oldEMI} | Standard Tenure: ${oldTenure}<br>Smart EMI: ${newEMI} | Smart Tenure: ${newTenure}<br>Total Net Interest Saved: ${interestSaved}`,
+        inputs_summary: `Loan Balance: ${formatINR(loanBalance)} | Rate: ${loanRate}% p.a. | Tenure: ${loanTenure} Months | Prepayment: ${formatINR(surplus)}`
+    }, btn, successMsg, btnLabel);
 };
 
 /**
@@ -412,34 +392,19 @@ window.submitLoanPriorityForm = function () {
 
     if (hasError) return;
 
-    const templateParams = {
-        user_name: name,
-        user_email: email,
-        user_phone: mobile,
-        calculator_name: "High Value Loan Prepayment Advisory",
-        summary_details: `High-value loan consultation request.\nDescription: ${desc || 'None'}`
-    };
-
+    const btnLabel = btn ? btn.innerText : 'Submit Request';
     if (btn) {
         btn.disabled = true;
         btn.innerText = 'Submitting Request...';
     }
 
-    if (typeof emailjs !== 'undefined') {
-        emailjs.send('service_4hy5p1m', 'template_5qrv9f3', templateParams)
-            .then(function () {
-                if (btn) btn.innerText = 'Submitted!';
-                if (successMsg) successMsg.style.display = 'block';
-            })
-            .catch(function (error) {
-                console.error('EmailJS Error:', error);
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerText = 'Submit Request';
-                }
-                alert('Could not submit request. Please try again.');
-            });
-    }
+    window.finnomySendConsultation({
+        name: name,
+        email: email,
+        mobile: mobile,
+        service: 'High Value Loan Prepayment Advisory',
+        description: desc || 'Consultation request from the Loan Prepayment page'
+    }, btn, successMsg, btnLabel);
 };
 
 /**
@@ -612,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const toggleLink = dropdown.querySelector('.nav-link-tools');
         if (toggleLink) {
             toggleLink.addEventListener('click', (e) => {
-                if (window.innerWidth <= 768) {
+                if (window.innerWidth <= 1024) {
                     e.preventDefault();
                     dropdown.classList.toggle('active');
                 }

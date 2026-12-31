@@ -9,23 +9,23 @@
         content="Calculate exact interest savings and tenure reduction on your home loan or mortgage with FinNomy's free Loan Prepayment Calculator. Model annual step-ups, payment frequencies, and penalty charges.">
     <meta name="keywords"
         content="loan prepayment calculator, home loan prepayment, tenure reduction vs emi reduction, prepay home loan savings, interest saved calculator, mortgage prepayment India, FinNomy debt optimization">
-    <link rel="canonical" href="https://finnomy.com/loan-prepayment-calculator.html">
+    <link rel="canonical" href="https://www.finnomy.com/loan-prepayment-calculator.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://finnomy.com/loan-prepayment-calculator.html">
+    <meta property="og:url" content="https://www.finnomy.com/loan-prepayment-calculator.html">
     <meta property="og:title" content="Loan Prepayment Calculator — Calculate Interest Saved &amp; Tenure Reduction | FinNomy">
     <meta property="og:description"
         content="Free In-Browser Loan Prepayment Calculator: Calculate exact interest savings and loan closure timeline with Step-Up surplus prepayments and penalty charge adjustments.">
-    <meta property="og:image" content="https://finnomy.com/assets/logo.png">
+    <meta property="og:image" content="https://www.finnomy.com/assets/logo-nav.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://finnomy.com/loan-prepayment-calculator.html">
+    <meta property="twitter:url" content="https://www.finnomy.com/loan-prepayment-calculator.html">
     <meta property="twitter:title" content="Loan Prepayment Calculator — Calculate Interest Saved &amp; Tenure Reduction | FinNomy">
     <meta property="twitter:description"
         content="Model the power of prepayments on your home loan. Save lakhs in interest and become debt-free years ahead of schedule.">
-    <meta property="twitter:image" content="https://finnomy.com/assets/logo.png">
+    <meta property="twitter:image" content="https://www.finnomy.com/assets/logo-nav.png">
 
     <!-- Google Fonts (Consistent with SIP & SWP Pages) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@
         {
           "@type": "WebApplication",
           "name": "FinNomy Loan Prepayment Calculator",
-          "url": "https://finnomy.com/loan-prepayment-calculator.html",
+          "url": "https://www.finnomy.com/loan-prepayment-calculator.html",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
           "description": "Calculate interest savings, tenure reduction, and prepayment strategies with Step-Up increments and bank penalty adjustments.",
@@ -113,19 +113,19 @@
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://finnomy.com/index.html"
+              "item": "https://www.finnomy.com/index.html"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Calculators",
-              "item": "https://finnomy.com/calculators.html"
+              "item": "https://www.finnomy.com/calculators.html"
             },
             {
               "@type": "ListItem",
               "position": 3,
               "name": "Loan Prepayment Calculator",
-              "item": "https://finnomy.com/loan-prepayment-calculator.html"
+              "item": "https://www.finnomy.com/loan-prepayment-calculator.html"
             }
           ]
         }
@@ -458,7 +458,7 @@
                                     <input type="number" id="loanInputBalance" class="loan-number-input" value="5000000" min="100000" max="20000000" step="50000">
                                 </div>
                             </div>
-                            <input type="range" id="loanRangeBalance" min="500000" max="20000000" step="100000" value="5000000" class="loan-range">
+                            <input aria-label="Current Loan Balance" type="range" id="loanRangeBalance" min="500000" max="20000000" step="100000" value="5000000" class="loan-range">
                             <div class="loan-range-labels">
                                 <span>₹5 Lakhs</span>
                                 <span>₹2 Crores+</span>
@@ -474,7 +474,7 @@
                                     <span class="unit-symbol">%</span>
                                 </div>
                             </div>
-                            <input type="range" id="loanRangeRate" min="5" max="20" step="0.1" value="8.5" class="loan-range">
+                            <input aria-label="Interest Rate (p.a.)" type="range" id="loanRangeRate" min="5" max="20" step="0.1" value="8.5" class="loan-range">
                             <div class="loan-range-labels">
                                 <span>5%</span>
                                 <span>20%</span>
@@ -490,7 +490,7 @@
                                     <span class="unit-symbol">Mo</span>
                                 </div>
                             </div>
-                            <input type="range" id="loanRangeTenure" min="12" max="360" step="6" value="240" class="loan-range">
+                            <input aria-label="Remaining Tenure (Months)" type="range" id="loanRangeTenure" min="12" max="360" step="6" value="240" class="loan-range">
                             <div class="loan-range-labels">
                                 <span>12 Mo (1 Yr)</span>
                                 <span>360 Mo (30 Yrs)</span>
@@ -506,7 +506,7 @@
                                     <input type="number" id="loanInputExtraEmi" class="loan-number-input" value="5000" min="500" max="100000" step="500">
                                 </div>
                             </div>
-                            <input type="range" id="loanRangeExtraEmi" min="500" max="10000" step="500" value="5000" class="loan-range">
+                            <input aria-label="Surplus Prepayment Amount" type="range" id="loanRangeExtraEmi" min="500" max="10000" step="500" value="5000" class="loan-range">
                             <div class="loan-range-labels">
                                 <span>₹500</span>
                                 <span id="loanExtraMaxLabel">₹10K</span>
@@ -541,11 +541,11 @@
                                     <div class="loan-label-row">
                                         <span style="font-size: 12px; color: var(--grey); font-weight: 600;">Annual Prepayment Increase</span>
                                         <div class="loan-amount-wrapper small">
-                                            <input type="number" id="loanInputStepUp" class="loan-number-input" value="10" min="1" max="50" style="width: 45px;">
+                                            <input aria-label="Annual step-up (%)" type="number" id="loanInputStepUp" class="loan-number-input" value="10" min="1" max="50" style="width: 45px;">
                                             <span class="unit-symbol">%</span>
                                         </div>
                                     </div>
-                                    <input type="range" id="loanRangeStepUp" min="1" max="50" value="10" class="loan-range">
+                                    <input aria-label="Annual step-up (%)" type="range" id="loanRangeStepUp" min="1" max="50" value="10" class="loan-range">
                                 </div>
                             </div>
 
@@ -562,11 +562,11 @@
                                     <div class="loan-label-row">
                                         <span style="font-size: 12px; color: var(--grey); font-weight: 600;">Prepayment Penalty Rate</span>
                                         <div class="loan-amount-wrapper small">
-                                            <input type="number" id="loanInputPenalty" class="loan-number-input" value="2.0" min="0.1" max="5.0" step="0.1" style="width: 45px;">
+                                            <input aria-label="Prepayment charge (%)" type="number" id="loanInputPenalty" class="loan-number-input" value="2.0" min="0.1" max="5.0" step="0.1" style="width: 45px;">
                                             <span class="unit-symbol">%</span>
                                         </div>
                                     </div>
-                                    <input type="range" id="loanRangePenalty" min="0.1" max="5.0" step="0.1" value="2.0" class="loan-range">
+                                    <input aria-label="Prepayment charge (%)" type="range" id="loanRangePenalty" min="0.1" max="5.0" step="0.1" value="2.0" class="loan-range">
                                 </div>
                             </div>
 
@@ -652,20 +652,20 @@
                             
                             <div style="display: flex; flex-direction: column; gap: 12px;">
                                 <div class="lc-form-group">
-                                    <input type="text" id="loanHvName" class="form-input" placeholder="Your Full Name">
+                                    <input aria-label="Your Full Name" type="text" id="loanHvName" class="form-input" placeholder="Your Full Name">
                                     <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Name is required</span>
                                 </div>
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                                     <div class="lc-form-group">
-                                        <input type="email" id="loanHvEmail" class="form-input" placeholder="Email Address">
+                                        <input aria-label="Email Address" type="email" id="loanHvEmail" class="form-input" placeholder="Email Address">
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Valid email is required</span>
                                     </div>
                                     <div class="lc-form-group">
-                                        <input type="tel" id="loanHvMobile" class="form-input" placeholder="Mobile Number (10 Digits)" maxlength="10">
+                                        <input aria-label="Mobile Number (10 Digits)" type="tel" id="loanHvMobile" class="form-input" placeholder="Mobile Number (10 Digits)" maxlength="10">
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">10-digit number required</span>
                                     </div>
                                 </div>
-                                <textarea id="loanHvDesc" rows="3" class="form-textarea" placeholder="Tell us about your current bank, interest rate, and balance transfer objectives..."></textarea>
+                                <textarea aria-label="Tell us about your current bank, interest rate, and balance transfer objectives." id="loanHvDesc" rows="3" class="form-textarea" placeholder="Tell us about your current bank, interest rate, and balance transfer objectives..."></textarea>
                                 <div style="display: flex; align-items: flex-start; gap: 8px;">
                                     <input type="checkbox" id="loanHvPrivacy" style="margin-top: 3px;">
                                     <label for="loanHvPrivacy" style="font-size: 12px; color: var(--grey);">I agree to FinNomy's <a href="javascript:void(0)" onclick="openPrivacyModal()" style="color: var(--blue);">Privacy Policy</a>.</label>
@@ -693,16 +693,16 @@
                             <p class="lc-desc">Get a detailed PDF copy of your loan amortization schedule, interest savings analysis, and debt freedom roadmap sent directly to your inbox.</p>
                             <div style="display: flex; flex-direction: column; gap: 10px;">
                                 <div class="lc-form-group">
-                                    <input type="text" id="lcName-Loan" class="form-input" placeholder="Your Full Name" required>
+                                    <input aria-label="Your Full Name" type="text" id="lcName-Loan" class="form-input" placeholder="Your Full Name" required>
                                     <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Name required</span>
                                 </div>
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                                     <div class="lc-form-group">
-                                        <input type="email" id="lcEmail-Loan" class="form-input" placeholder="Email Address" required>
+                                        <input aria-label="Email Address" type="email" id="lcEmail-Loan" class="form-input" placeholder="Email Address" required>
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Valid email required</span>
                                     </div>
                                     <div class="lc-form-group">
-                                        <input type="tel" id="lcPhone-Loan" class="form-input" placeholder="Mobile Number (10 Digits)" maxlength="10" pattern="[0-9]{10}" required>
+                                        <input aria-label="Mobile Number (10 Digits)" type="tel" id="lcPhone-Loan" class="form-input" placeholder="Mobile Number (10 Digits)" maxlength="10" pattern="[0-9]{10}" required>
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">10-digit number required</span>
                                     </div>
                                 </div>
@@ -946,7 +946,7 @@
                                     </svg>
                                 </a>
 
-                                <a href="http://linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank"
+                                <a href="https://www.linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank"
                                     rel="noopener noreferrer">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
                                         <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -959,7 +959,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2025 FinNomy™. All rights reserved.</p>
+                <p>&copy; 2026 FinNomy™. All rights reserved.</p>
                 <p>Certain services, including auditing, certifications, valuation, investment advisory, and other
                     regulated activities, are performed exclusively by qualified professionals who hold the necessary
                     licenses, registrations, or statutory approvals under applicable laws.</p>
@@ -989,19 +989,19 @@
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Full Name*</label>
-                            <input type="text" id="inputName" class="form-input" placeholder="Your Name" required>
+                            <input aria-label="Full Name" type="text" id="inputName" class="form-input" placeholder="Your Name" required>
                             <span class="error-message">Name is required</span>
                         </div>
                         <div>
                             <label class="form-label">Company</label>
-                            <input type="text" id="inputCompany" class="form-input" placeholder="Company Name">
+                            <input aria-label="Company" type="text" id="inputCompany" class="form-input" placeholder="Company Name">
                         </div>
                     </div>
 
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Email*</label>
-                            <input type="email" id="inputEmail" class="form-input" placeholder="name@example.com"
+                            <input aria-label="Email" type="email" id="inputEmail" class="form-input" placeholder="name@example.com"
                                 required>
                             <span class="error-message">Enter a valid email</span>
                         </div>
@@ -1009,7 +1009,7 @@
                             <label class="form-label">Mobile Number*</label>
                             <div class="input-group">
                                 <span class="prefix-box">+91</span>
-                                <input type="tel" id="inputMobile" class="form-input" placeholder="9876543210"
+                                <input aria-label="Mobile Number" type="tel" id="inputMobile" class="form-input" placeholder="9876543210"
                                     maxlength="10" required>
                             </div>
                             <span class="error-message" style="margin-top: -1.2rem; margin-bottom: 1.2rem;">Mobile is
@@ -1020,18 +1020,18 @@
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Social Media Link</label>
-                            <input type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
+                            <input aria-label="Social Media Link" type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
                         </div>
                         <div>
                             <label class="form-label">Website URL</label>
-                            <input type="url" class="form-input" placeholder="https://...">
+                            <input aria-label="Website URL" type="url" class="form-input" placeholder="https://...">
                         </div>
                     </div>
 
                     <!-- Section B: Services Required -->
                     <label class="form-label" style="margin-top: 1rem;">Service Required*</label>
                     <div style="margin-bottom: 1.5rem;">
-                        <select id="inputService" class="form-input" style="appearance: auto;" required>
+                        <select aria-label="Service Required" id="inputService" class="form-input" style="appearance: auto;" required>
                             <option value="" disabled selected>Select a Service</option>
 
                             <optgroup label="Accounting & Financial Management">
@@ -1071,7 +1071,7 @@
                     <!-- Section C: Description & Submit -->
                     <div style="margin-top: 1.5rem;">
                         <label class="form-label">Brief Description*</label>
-                        <textarea id="inputDescription" class="form-textarea"
+                        <textarea aria-label="Brief Description" id="inputDescription" class="form-textarea"
                             placeholder="Please describe your requirement in detail. The more clearly you explain, the better we can assist you."
                             required></textarea>
                         <span class="error-message">Description is required</span>
@@ -1198,7 +1198,7 @@
                             <div>
                                 <label class="form-label">&nbsp;</label>
                                 <!-- Empty label to align input with adjacent dropdown -->
-                                <input type="text" class="form-input" id="partnerOtherInput"
+                                <input aria-label="Your profession, if Other" type="text" class="form-input" id="partnerOtherInput"
                                     placeholder="Please specify if Other" disabled style="border-color: #ddd;">
                                 <span class="error-message">Please specify your profession</span>
                             </div>

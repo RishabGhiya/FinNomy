@@ -1,3 +1,11 @@
+// Amounts, rates and years can never be negative in the calculators
+document.addEventListener('input', function (e) {
+    const el = e.target;
+    if (el && el.matches && el.matches('.sip-number-input, .calc-number-input, input[type="number"][id^="mgse"]') && parseFloat(el.value) < 0) {
+        el.value = Math.abs(parseFloat(el.value));
+    }
+}, true);
+
 document.addEventListener('DOMContentLoaded', () => {
     handleDeepLink();
 
@@ -70,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Close menu when a link is clicked
-        navLinks.querySelectorAll('a').forEach(link => {
+        navLinks.querySelectorAll('a:not(.nav-link-tools)').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
             });
@@ -94,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (toggleLink) {
             toggleLink.addEventListener('click', (e) => {
                 // Only act as a toggle on mobile screens
-                if (window.innerWidth <= 768) {
+                if (window.innerWidth <= 1024) {
                     e.preventDefault(); 
                     dropdown.classList.toggle('active');
                 }
@@ -542,12 +550,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     .catch(error => {
                         console.error('Error!', error.message);
                         console.error("Submission Error:", error);
-                        if (btn) {
-                            btn.textContent = "Error! Try Again";
-                            setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 3000);
-                        }
-                        btnSubmit.textContent = originalBtnText;
-                        btnSubmit.disabled = false;
+                        btnSubmit.textContent = "Error! Try Again";
+                        setTimeout(() => {
+                            btnSubmit.textContent = originalBtnText;
+                            btnSubmit.disabled = false;
+                        }, 3000);
                     });
             }
         });
@@ -755,12 +762,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     .catch(error => {
                         console.error('Error!', error.message);
                         console.error("Submission Error:", error);
-                        if (btn) {
-                            btn.textContent = "Error! Try Again";
-                            setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 3000);
-                        }
-                        btnPartnerSubmit.textContent = originalBtnText;
-                        btnPartnerSubmit.disabled = false;
+                        btnPartnerSubmit.textContent = "Error! Try Again";
+                        setTimeout(() => {
+                            btnPartnerSubmit.textContent = originalBtnText;
+                            btnPartnerSubmit.disabled = false;
+                        }, 3000);
                     });
             }
         });
@@ -872,6 +878,12 @@ window.closeSipModal = function () {
     }
 }
 
+// Growth of 1 rupee invested at the start of every month (also right at 0% return)
+function sipGrowthFactor(monthlyRate, months) {
+    if (monthlyRate === 0) return months;
+    return ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+}
+
 window.calculateSIP = function () {
     // 1. Goal vs Reality Branch
     if (typeof isSipGoalReality !== 'undefined' && isSipGoalReality) {
@@ -953,7 +965,7 @@ window.calculateSIP = function () {
 
     // --- 1. Standard SIP Calculation (Nominal) ---
     let stdTotalInvested = sipInvestment * months;
-    let stdCurrentVal = sipInvestment * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+    let stdCurrentVal = sipInvestment * sipGrowthFactor(monthlyRate, months);
 
     // --- 2. Step Up SIP Calculation (Nominal) ---
     let stepTotalInvested = 0;
@@ -2490,7 +2502,7 @@ function calculateSipReverse() {
         // Standard SIP calculators usually assume payment at START of month? 
         // Our 'stdCurrentVal' usage: P * (( (1+r)^n - 1 )/r ) * (1+r) -> Yes, Payment at beginning.
 
-        let factor = ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
+        let factor = sipGrowthFactor(r, months);
         requiredSIP = targetGoal / factor;
     }
 
@@ -2662,7 +2674,7 @@ function calculateSipGapAnalysis() {
             let unitSim = simulateSipUnit(1, nominalMonthlyRate, months, sipStepUp);
             extraSipNeeded = shortfall / unitSim;
         } else {
-            let factor = ((Math.pow(1 + nominalMonthlyRate, months) - 1) / nominalMonthlyRate) * (1 + nominalMonthlyRate);
+            let factor = sipGrowthFactor(nominalMonthlyRate, months);
             extraSipNeeded = shortfall / factor;
         }
     }
@@ -2793,6 +2805,16 @@ function calculateLoanPrepayment() {
             if (leadForm) leadForm.style.display = 'block';
         }
 
+        // Nothing to work out without a loan amount and a tenure
+        if (loanBalance <= 0 || loanTenureMonths <= 0) {
+            updateLoanResultsUI({
+                saved: 0, monthsSaved: 0, principal: 0, oldInterest: 0, newInterest: 0,
+                emi: 0, newEmi: 0, oldTenure: 0, newTenure: 0, charges: 0, isPenaltyOn: false,
+                oldEndDateStr: '—', newEndDateStr: '—', benefitType: benefitType
+            });
+            return;
+        }
+
         // --- 3. Calculation Logic ---
         const r = loanRate / 1200;
         const n = loanTenureMonths;
@@ -2861,7 +2883,9 @@ function calculateLoanPrepayment() {
             if (benefitType === 'emi' && balance > 0) {
                 let remainingN = n - monthsElapsed;
                 if (remainingN > 0) {
-                    currentEmi = balance * r * Math.pow(1 + r, remainingN) / (Math.pow(1 + r, remainingN) - 1);
+                    currentEmi = r === 0
+                        ? balance / remainingN
+                        : (balance * r * Math.pow(1 + r, remainingN)) / (Math.pow(1 + r, remainingN) - 1);
                     if (isNaN(currentEmi) || !isFinite(currentEmi)) currentEmi = balance;
 
                     // Capture the EMI after the first month's strategy
@@ -3158,28 +3182,57 @@ window.closeRetirementModal = function () {
     if (modal) modal.style.display = 'none';
 }
 
+// Clears old answers and says what to correct
+function showRetirementProblem(message) {
+    ['retResHeroCorpus', 'retResTotalCorpus', 'retResFutureExp', 'retResRequiredSIP', 'retResProjSavings',
+        'retResGap', 'retResTotalInvested', 'retResEstReturns', 'retDonutValue'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = '—';
+    });
+    const hvForm = document.getElementById('retResHvForm');
+    const normalRes = document.getElementById('retResNormalState');
+    const donut = document.getElementById('retDonut');
+    const note = document.getElementById('retGoalAnalysis');
+    if (hvForm) hvForm.style.display = 'none';
+    if (normalRes) normalRes.style.display = 'block';
+    if (donut) donut.style.background = '#E2E8F0';
+    if (note) note.innerHTML = `<strong style="color: #dc2626;">${message}</strong>`;
+}
+
 function calculateRetirement() {
-    const age = parseFloat(document.getElementById('retInputAge').value) || 30;
-    const retAge = parseFloat(document.getElementById('retInputRetireAge').value) || 60;
-    const expenses = parseFloat(document.getElementById('retInputExpenses').value) || 50000;
-    const savings = parseFloat(document.getElementById('retInputSavings').value) || 0;
-    const preROI = (parseFloat(document.getElementById('retInputPreROI').value) || 12) / 100;
-    const postROI = (parseFloat(document.getElementById('retInputPostROI').value) || 8) / 100;
-    const lifeExpectancy = parseFloat(document.getElementById('retInputLife').value) || 85;
+    const num = (id, fallback) => {
+        const el = document.getElementById(id);
+        const v = parseFloat(el ? el.value : '');
+        return isNaN(v) ? fallback : v;
+    };
+    const age = num('retInputAge', 30);
+    const plannedRetAge = num('retInputRetireAge', 60);
+    const expenses = num('retInputExpenses', 50000);
+    const savings = num('retInputSavings', 0);
+    const preROI = num('retInputPreROI', 12) / 100;
+    const postROI = num('retInputPostROI', 8) / 100;
+    const lifeExpectancy = num('retInputLife', 85);
 
     const isInflationOn = document.getElementById('retCheckInflation').checked;
-    const inflation = isInflationOn ? (parseFloat(document.getElementById('retInputInflation').value) || 6) / 100 : 0;
+    const inflation = isInflationOn ? num('retInputInflation', 6) / 100 : 0;
 
     const hasStepUp = document.getElementById('retCheckStepUp').checked;
-    const stepUpRate = (parseFloat(document.getElementById('retInputStepUp').value) || 10) / 100;
+    const stepUpRate = num('retInputStepUp', 10) / 100;
 
 
 
     // Validation
-    if (retAge <= age) return;
+    if (plannedRetAge <= age) {
+        showRetirementProblem('Your retirement age must be more than your current age.');
+        return;
+    }
+    if (lifeExpectancy <= plannedRetAge) {
+        showRetirementProblem('Life expectancy must be more than your retirement age.');
+        return;
+    }
 
-    const yearsToRetire = retAge - age;
-    const yearsInRetirement = lifeExpectancy - retAge;
+    const yearsToRetire = plannedRetAge - age;
+    const yearsInRetirement = lifeExpectancy - plannedRetAge;
 
     // Step 1: Inflate Expenses to Retirement Age
     const futureMonthlyExp = expenses * Math.pow(1 + inflation, yearsToRetire);
@@ -3232,7 +3285,9 @@ function calculateRetirement() {
             }
             requiredSIP = low;
         } else {
-            requiredSIP = gap * (r_pre_monthly / (Math.pow(1 + r_pre_monthly, n_pre_months) - 1)) / (1 + r_pre_monthly);
+            requiredSIP = r_pre_monthly === 0
+                ? gap / n_pre_months
+                : gap * (r_pre_monthly / (Math.pow(1 + r_pre_monthly, n_pre_months) - 1)) / (1 + r_pre_monthly);
         }
     }
 

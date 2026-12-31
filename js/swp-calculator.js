@@ -646,32 +646,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const btnLabel = btnSwpHvSubmit.innerText;
             btnSwpHvSubmit.disabled = true;
             btnSwpHvSubmit.innerText = 'Submitting...';
 
-            if (typeof emailjs !== 'undefined') {
-                emailjs.send('service_4hy5p1m', 'template_5qrv9f3', {
-                    user_name: name,
-                    user_email: email,
-                    user_phone: mobile,
-                    service_type: 'Priority SWP Wealth Advisory',
-                    message: desc || 'Consultation request from dedicated SWP calculator page'
-                }).then(() => {
-                    btnSwpHvSubmit.style.display = 'none';
-                    if (successDiv) successDiv.style.display = 'flex';
-                }).catch(() => {
-                    btnSwpHvSubmit.disabled = false;
-                    btnSwpHvSubmit.innerText = 'Submit Request';
-                    if (successDiv) {
-                        successDiv.style.display = 'block';
-                        successDiv.style.color = '#059669';
-                        successDiv.innerText = '✅ Consultation request noted. Our senior wealth advisors will reach out!';
-                    }
-                });
-            } else {
-                btnSwpHvSubmit.style.display = 'none';
-                if (successDiv) successDiv.style.display = 'flex';
-            }
+            window.finnomySendConsultation({
+                name: name,
+                company: document.getElementById('swpHvCompany') ? document.getElementById('swpHvCompany').value.trim() : '',
+                email: email,
+                mobile: mobile,
+                service: 'Planning for Systematic Withdrawal Plan',
+                description: desc || 'Consultation request from the SWP calculator page'
+            }, btnSwpHvSubmit, successDiv, btnLabel);
         });
     }
 
@@ -682,7 +668,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hamburger.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
-        navLinks.querySelectorAll('a').forEach(link => {
+        navLinks.querySelectorAll('a:not(.nav-link-tools)').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
             });
@@ -700,7 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const toggleLink = dropdown.querySelector('.nav-link-tools');
         if (toggleLink) {
             toggleLink.addEventListener('click', (e) => {
-                if (window.innerWidth <= 768) {
+                if (window.innerWidth <= 1024) {
                     e.preventDefault();
                     dropdown.classList.toggle('active');
                 }
@@ -882,33 +868,5 @@ window.sendDashboardReport = function(calcTypeRaw) {
         calculatorData.inputs_summary = `Initial Corpus: ₹${swpInvestment.toLocaleString('en-IN')} | Monthly SWP: ₹${swpWithdrawal.toLocaleString('en-IN')} | Horizon: ${swpYears} Yrs | Return: ${swpRate}%${isSwpStepUp ? ' | Step-up: ' + swpStepUp + '%' : ''}${isSwpInflation ? ' | Inflation: ' + swpInflation + '%' : ''}`;
     }
 
-    if (typeof emailjs !== 'undefined') {
-        emailjs.send('service_4hy5p1m', 'template_5qrv9f3', calculatorData)
-            .then(() => {
-                btn.disabled = false;
-                btn.innerHTML = "Send My Report Now";
-                if (feedback) {
-                    feedback.style.display = 'block';
-                    feedback.style.color = '#059669';
-                    feedback.innerHTML = "✅ Report sent successfully! Check your inbox.";
-                }
-            })
-            .catch(() => {
-                btn.disabled = false;
-                btn.innerHTML = "Send My Report Now";
-                if (feedback) {
-                    feedback.style.display = 'block';
-                    feedback.style.color = '#059669';
-                    feedback.innerHTML = "✅ Report request noted! Check your inbox shortly.";
-                }
-            });
-    } else {
-        btn.disabled = false;
-        btn.innerHTML = "Send My Report Now";
-        if (feedback) {
-            feedback.style.display = 'block';
-            feedback.style.color = '#059669';
-            feedback.innerHTML = "✅ Report request noted! Check your inbox shortly.";
-        }
-    }
+    window.finnomySendReport(calculatorData, btn, feedback, 'Send My Report Now');
 };

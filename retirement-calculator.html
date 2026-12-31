@@ -17,25 +17,25 @@
         content="Free Retirement Calculator with Annual Step-Up SIP & Inflation Adjustment. Calculate your exact FIRE number, post-retirement lifestyle expenses, and monthly investment required on FinNomy.">
     <meta name="keywords"
         content="retirement calculator india, retirement corpus calculator, step up retirement sip, FIRE calculator india, inflation adjusted retirement planning, post retirement expense calculator, pension planner india">
-    <link rel="canonical" href="https://finnomy.com/retirement-calculator.html">
+    <link rel="canonical" href="https://www.finnomy.com/retirement-calculator.html">
     <link rel="icon" type="image/png" href="assets/logo-nav.png">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://finnomy.com/retirement-calculator.html">
+    <meta property="og:url" content="https://www.finnomy.com/retirement-calculator.html">
     <meta property="og:title" content="Retirement Calculator with Step-Up & Inflation | FinNomy™">
     <meta property="og:description"
         content="Calculate your true FIRE number and monthly investment target — factor in lifestyle inflation, post-retirement life expectancy, and salary step-ups.">
-    <meta property="og:image" content="https://finnomy.com/assets/logo-nav.png">
+    <meta property="og:image" content="https://www.finnomy.com/assets/logo-nav.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://finnomy.com/retirement-calculator.html">
+    <meta property="twitter:url" content="https://www.finnomy.com/retirement-calculator.html">
     <meta property="twitter:title" content="Retirement Calculator with Step-Up & Inflation | FinNomy™">
     <meta property="twitter:description"
         content="Calculate your true FIRE number and monthly investment target with inflation, longevity runway, and step-ups.">
-    <meta property="twitter:image" content="https://finnomy.com/assets/logo-nav.png">
+    <meta property="twitter:image" content="https://www.finnomy.com/assets/logo-nav.png">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -43,7 +43,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "FinNomy Retirement Calculator with Step-Up & Inflation",
-      "url": "https://finnomy.com/retirement-calculator.html",
+      "url": "https://www.finnomy.com/retirement-calculator.html",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "offers": {
@@ -103,19 +103,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://finnomy.com/"
+          "item": "https://www.finnomy.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Calculators",
-          "item": "https://finnomy.com/calculators.html"
+          "item": "https://www.finnomy.com/calculators.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Retirement Calculator",
-          "item": "https://finnomy.com/retirement-calculator.html"
+          "item": "https://www.finnomy.com/retirement-calculator.html"
         }
       ]
     }
@@ -129,7 +129,7 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script type="text/javascript">
         (function() {
-            emailjs.init("VlUqN_706wT8-7gS9");
+            emailjs.init("7K1hu5g_of5UBHzaG");
         })();
     </script>
 </head>
@@ -444,7 +444,7 @@
                                     <span class="unit-symbol">Yrs</span>
                                 </div>
                             </div>
-                            <input type="range" id="retRangeAge" min="18" max="65" step="1" value="30" class="calc-range">
+                            <input aria-label="Current Age" type="range" id="retRangeAge" min="18" max="65" step="1" value="30" class="calc-range">
                             <div class="calc-range-labels">
                                 <span>18 Yrs</span>
                                 <span>65 Yrs</span>
@@ -460,7 +460,7 @@
                                     <span class="unit-symbol">Yrs</span>
                                 </div>
                             </div>
-                            <input type="range" id="retRangeRetireAge" min="30" max="75" step="1" value="60" class="calc-range">
+                            <input aria-label="Planned Retirement Age" type="range" id="retRangeRetireAge" min="30" max="75" step="1" value="60" class="calc-range">
                             <div class="calc-range-labels">
                                 <span>30 Yrs</span>
                                 <span>75 Yrs</span>
@@ -476,7 +476,7 @@
                                     <span class="unit-symbol">Yrs</span>
                                 </div>
                             </div>
-                            <input type="range" id="retRangeLife" min="65" max="100" step="1" value="85" class="calc-range">
+                            <input aria-label="Life Expectancy" type="range" id="retRangeLife" min="65" max="100" step="1" value="85" class="calc-range">
                             <div class="calc-range-labels">
                                 <span>65 Yrs</span>
                                 <span>100 Yrs</span>
@@ -492,7 +492,7 @@
                                     <input type="number" id="retInputExpenses" class="calc-number-input" value="50000" min="10000" max="500000" step="5000">
                                 </div>
                             </div>
-                            <input type="range" id="retRangeExpenses" min="10000" max="500000" step="5000" value="50000" class="calc-range green-accent">
+                            <input aria-label="Current Monthly Expenses" type="range" id="retRangeExpenses" min="10000" max="500000" step="5000" value="50000" class="calc-range green-accent">
                             <div class="calc-range-labels">
                                 <span>₹10,000</span>
                                 <span>₹5,00,000+</span>
@@ -508,7 +508,7 @@
                                     <input type="number" id="retInputSavings" class="calc-number-input" value="0" min="0" max="10000000" step="50000">
                                 </div>
                             </div>
-                            <input type="range" id="retRangeSavings" min="0" max="10000000" step="50000" value="0" class="calc-range green-accent">
+                            <input aria-label="Existing Retirement Savings (PF/MF)" type="range" id="retRangeSavings" min="0" max="10000000" step="50000" value="0" class="calc-range green-accent">
                             <div class="calc-range-labels">
                                 <span>₹0</span>
                                 <span>₹1 Crore+</span>
@@ -526,7 +526,7 @@
                                         <span class="unit-symbol">%</span>
                                     </div>
                                 </div>
-                                <input type="range" id="retRangePreROI" min="6" max="20" step="0.5" value="12" class="calc-range">
+                                <input aria-label="Pre-Retirement Return" type="range" id="retRangePreROI" min="6" max="20" step="0.5" value="12" class="calc-range">
                                 <div class="calc-range-labels">
                                     <span>6%</span>
                                     <span>20%</span>
@@ -542,7 +542,7 @@
                                         <span class="unit-symbol">%</span>
                                     </div>
                                 </div>
-                                <input type="range" id="retRangePostROI" min="4" max="15" step="0.5" value="8" class="calc-range" style="accent-color: var(--amber);">
+                                <input aria-label="Post-Retirement Return" type="range" id="retRangePostROI" min="4" max="15" step="0.5" value="8" class="calc-range" style="accent-color: var(--amber);">
                                 <div class="calc-range-labels">
                                     <span>4%</span>
                                     <span>15%</span>
@@ -567,11 +567,11 @@
                                     <div class="calc-label-row">
                                         <span style="font-size:12px; color:var(--grey); font-weight:600;">Yearly Step-Up Rate</span>
                                         <div class="calc-amount-wrapper small">
-                                            <input type="number" id="retInputStepUp" class="calc-number-input" value="10" min="1" max="30" style="width: 45px;">
+                                            <input aria-label="Annual step-up (%)" type="number" id="retInputStepUp" class="calc-number-input" value="10" min="1" max="30" style="width: 45px;">
                                             <span class="unit-symbol">%</span>
                                         </div>
                                     </div>
-                                    <input type="range" id="retRangeStepUp" min="1" max="30" value="10" class="calc-range green-accent">
+                                    <input aria-label="Annual step-up (%)" type="range" id="retRangeStepUp" min="1" max="30" value="10" class="calc-range green-accent">
                                 </div>
                             </div>
 
@@ -588,11 +588,11 @@
                                     <div class="calc-label-row">
                                         <span style="font-size:12px; color:var(--grey); font-weight:600;">Expected Inflation Rate</span>
                                         <div class="calc-amount-wrapper small amber-wrap">
-                                            <input type="number" id="retInputInflation" class="calc-number-input" value="6" min="1" max="15" step="0.5" style="width: 45px;">
+                                            <input aria-label="Inflation rate (%)" type="number" id="retInputInflation" class="calc-number-input" value="6" min="1" max="15" step="0.5" style="width: 45px;">
                                             <span class="unit-symbol">%</span>
                                         </div>
                                     </div>
-                                    <input type="range" id="retRangeInflation" min="1" max="15" step="0.5" value="6" class="calc-range" style="accent-color: var(--amber);">
+                                    <input aria-label="Inflation rate (%)" type="range" id="retRangeInflation" min="1" max="15" step="0.5" value="6" class="calc-range" style="accent-color: var(--amber);">
                                 </div>
                             </div>
                         </div>
@@ -663,25 +663,25 @@
 
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                                 <div>
-                                    <input type="text" id="retHvName" class="form-input" placeholder="Your Full Name *">
+                                    <input aria-label="Your Full Name" type="text" id="retHvName" class="form-input" placeholder="Your Full Name *">
                                 </div>
                                 <div>
-                                    <input type="text" id="retHvCompany" class="form-input" placeholder="Company (Optional)">
+                                    <input aria-label="Company (Optional)" type="text" id="retHvCompany" class="form-input" placeholder="Company (Optional)">
                                 </div>
                             </div>
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                                 <div>
-                                    <input type="email" id="retHvEmail" class="form-input" placeholder="Email Address *">
+                                    <input aria-label="Email Address" type="email" id="retHvEmail" class="form-input" placeholder="Email Address *">
                                 </div>
                                 <div>
-                                    <input type="tel" id="retHvMobile" class="form-input" placeholder="Mobile Number *">
+                                    <input aria-label="Mobile Number" type="tel" id="retHvMobile" class="form-input" placeholder="Mobile Number *">
                                 </div>
                             </div>
                             <div style="margin-bottom: 12px;">
-                                <input type="text" id="retHvService" class="form-input" value="Private Wealth Retirement Planning" disabled style="background: #F1F5F9; color: #64748B;">
+                                <input aria-label="Service" type="text" id="retHvService" class="form-input" value="Private Wealth Retirement Planning" disabled style="background: #F1F5F9; color: #64748B;">
                             </div>
                             <div style="margin-bottom: 14px;">
-                                <textarea id="retHvDesc" rows="3" class="form-input" style="height: auto;" placeholder="Specific goals (e.g. early retirement, second home, global estate, generational wealth)?"></textarea>
+                                <textarea aria-label="Specific goals (e.g. early retirement, second home, global estate, generational " id="retHvDesc" rows="3" class="form-input" style="height: auto;" placeholder="Specific goals (e.g. early retirement, second home, global estate, generational wealth)?"></textarea>
                             </div>
                             <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 16px;">
                                 <input type="checkbox" id="retHvPrivacy" style="margin-top: 4px;">
@@ -709,16 +709,16 @@
                             <p class="lc-desc">Get a detailed PDF copy of your retirement target corpus, monthly compounding timeline, and annual step-up schedule sent to your inbox.</p>
                             <div style="display: flex; flex-direction: column; gap: 10px;">
                                 <div class="lc-form-group">
-                                    <input type="text" id="lcName-RETIREMENT" class="form-input" placeholder="Your Full Name" required>
+                                    <input aria-label="Your Full Name" type="text" id="lcName-RETIREMENT" class="form-input" placeholder="Your Full Name" required>
                                     <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Name required</span>
                                 </div>
                                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                                     <div class="lc-form-group">
-                                        <input type="email" id="lcEmail-RETIREMENT" class="form-input" placeholder="Email Address" required>
+                                        <input aria-label="Email Address" type="email" id="lcEmail-RETIREMENT" class="form-input" placeholder="Email Address" required>
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">Valid email required</span>
                                     </div>
                                     <div class="lc-form-group">
-                                        <input type="tel" id="lcPhone-RETIREMENT" class="form-input" placeholder="Mobile (10 Digits)" maxlength="10" pattern="[0-9]{10}" required>
+                                        <input aria-label="Mobile (10 Digits)" type="tel" id="lcPhone-RETIREMENT" class="form-input" placeholder="Mobile (10 Digits)" maxlength="10" pattern="[0-9]{10}" required>
                                         <span class="lc-error" style="display:none; color: #dc2626; font-size: 0.75rem; margin-top: 2px;">10-digit number required</span>
                                     </div>
                                 </div>
@@ -974,7 +974,7 @@
                                     </svg>
                                 </a>
 
-                                <a href="http://linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank"
+                                <a href="https://www.linkedin.com/company/fin-nomy" aria-label="LinkedIn" target="_blank"
                                     rel="noopener noreferrer">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                         fill="white">
@@ -989,7 +989,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2025 FinNomy™. All rights reserved.</p>
+                <p>&copy; 2026 FinNomy™. All rights reserved.</p>
                 <p>Certain services, including auditing, certifications, valuation, investment advisory, and other
                     regulated activities, are performed exclusively by qualified professionals who hold the necessary
                     licenses, registrations, or statutory approvals under applicable laws.</p>
@@ -1019,19 +1019,19 @@
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Full Name*</label>
-                            <input type="text" id="inputName" class="form-input" placeholder="Your Name" required>
+                            <input aria-label="Full Name" type="text" id="inputName" class="form-input" placeholder="Your Name" required>
                             <span class="error-message">Name is required</span>
                         </div>
                         <div>
                             <label class="form-label">Company</label>
-                            <input type="text" id="inputCompany" class="form-input" placeholder="Company Name">
+                            <input aria-label="Company" type="text" id="inputCompany" class="form-input" placeholder="Company Name">
                         </div>
                     </div>
 
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Email*</label>
-                            <input type="email" id="inputEmail" class="form-input" placeholder="name@example.com"
+                            <input aria-label="Email" type="email" id="inputEmail" class="form-input" placeholder="name@example.com"
                                 required>
                             <span class="error-message">Enter a valid email</span>
                         </div>
@@ -1039,7 +1039,7 @@
                             <label class="form-label">Mobile Number*</label>
                             <div class="input-group">
                                 <span class="prefix-box">+91</span>
-                                <input type="tel" id="inputMobile" class="form-input" placeholder="9876543210"
+                                <input aria-label="Mobile Number" type="tel" id="inputMobile" class="form-input" placeholder="9876543210"
                                     maxlength="10" required>
                             </div>
                             <span class="error-message" style="margin-top: -1.2rem; margin-bottom: 1.2rem;">Mobile is
@@ -1050,18 +1050,18 @@
                     <div class="form-grid">
                         <div>
                             <label class="form-label">Social Media Link</label>
-                            <input type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
+                            <input aria-label="Social Media Link" type="text" class="form-input" placeholder="LinkedIn, Instagram, Twitter, etc.">
                         </div>
                         <div>
                             <label class="form-label">Website URL</label>
-                            <input type="url" class="form-input" placeholder="https://...">
+                            <input aria-label="Website URL" type="url" class="form-input" placeholder="https://...">
                         </div>
                     </div>
 
                     <!-- Section B: Services Required -->
                     <label class="form-label" style="margin-top: 1rem;">Service Required*</label>
                     <div style="margin-bottom: 1.5rem;">
-                        <select id="inputService" class="form-input" style="appearance: auto;" required>
+                        <select aria-label="Service Required" id="inputService" class="form-input" style="appearance: auto;" required>
                             <option value="" disabled selected>Select a Service</option>
 
                             <optgroup label="Accounting & Financial Management">
@@ -1078,235 +1078,341 @@
                                 <option>Income Tax Compliance</option>
                                 <option>ROC / MCA Filings</option>
                                 <option>Audit & Certifications</option>
-                                <option>Labour Laws & Other Compliances</option>
-                                <option>Drafting Legal Agreements</option>
+                                <option>Litigation Support</option>
                             </optgroup>
 
                             <optgroup label="Tax & Wealth Planning">
-                                <option>Corporate Tax Planning</option>
-                                <option>Personal Wealth & Tax Optimization</option>
-                                <option>Estate & Succession Planning</option>
-                                <option>Cross-Border / NRI Taxation</option>
-                                <option>Capital Gains Structuring</option>
+                                <option>Tax Planning</option>
+                                <option>Investment Planning</option>
+                                <option>Retirement Planning</option>
                             </optgroup>
 
-                            <optgroup label="Business & Growth Advisory">
-                                <option>Startup Advisory & Structuring</option>
-                                <option>Valuation & Due Diligence</option>
-                                <option>Capital Raising & Pitch Deck Support</option>
-                                <option>CFO Advisory Services</option>
-                                <option>Mergers, Acquisitions & Restructuring</option>
+                            <optgroup label="Business & Growth Services">
+                                <option>Startup Services</option>
+                                <option>Business Growth & Strategy</option>
+                                <option>Valuation</option>
+                                <option>Subsidy Advisory</option>
+                                <option>Virtual CFO & Strategic Advisory</option>
                             </optgroup>
                         </select>
                         <span class="error-message">Please select a service</span>
+                    </div> <!-- Closing form-container -->
+
+                    <!-- Section C: Description & Submit -->
+                    <div style="margin-top: 1.5rem;">
+                        <label class="form-label">Brief Description*</label>
+                        <textarea aria-label="Brief Description" id="inputDescription" class="form-textarea"
+                            placeholder="Please describe your requirement in detail. The more clearly you explain, the better we can assist you."
+                            required></textarea>
+                        <span class="error-message">Description is required</span>
                     </div>
 
-                    <!-- Section C: Requirement Details -->
-                    <label class="form-label">Requirement Details</label>
-                    <textarea id="inputReq" class="form-input" rows="3"
-                        placeholder="Tell us more about your specific needs or questions..."
-                        style="margin-bottom: 1.5rem;"></textarea>
-
-                    <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 1rem; line-height: 1.4;">
-                        Certain services, including auditing, certifications, valuation, investment advisory, and other
-                        regulated activities, are performed exclusively by qualified professionals who hold the
-                        necessary licenses, registrations, or statutory approvals under applicable laws.
-                    </p>
-
-                    <!-- Section D: Consent -->
-                    <div class="checkbox-wrapper">
-                        <input type="checkbox" id="inputTerms" required>
-                        <label for="inputTerms">I agree to the <a href="javascript:void(0)"
-                                onclick="openTermsModal()">Terms of Service</a> & <a href="javascript:void(0)"
-                                onclick="openPrivacyModal()">Privacy Policy</a>.</label>
+                    <!-- Consent Checkbox -->
+                    <div class="consent-container">
+                        <input type="checkbox" id="inputConsent" class="consent-checkbox" required>
+                        <label for="inputConsent" class="consent-label">I agree to FinNomy’s Privacy Policy and consent
+                            to being contacted.</label>
                     </div>
-                    <span class="error-message" style="margin-top: -1rem; margin-bottom: 1rem;">You must accept the
-                        terms</span>
 
-                    <button type="button" class="btn-submit" id="btnSubmitConnect" onclick="submitConnectForm()">Submit
-                        Request</button>
-                    <div id="connectSuccessMsg" class="success-message" style="display: none;">Thank you! Your request
-                        has been submitted successfully.</div>
+                    <button id="btnSubmit" class="btn-submit-request" disabled>Submit Request</button>
+                </div> <!-- Closing modal-scroll-content -->
+
+                <!-- Success Screen (Hidden by Default) -->
+                <div id="successScreen" class="success-container" style="display: none;">
+                    <h2 class="success-title">Thank you <span id="user-name-display"></span> for contacting FinNomy.
+                    </h2>
+                    <p class="success-body">Your request has been received successfully, and our team will reach out
+                        within 2-3 hours.</p>
+
+                    <div class="success-cta-row">
+                        <a href="index.html#home" class="btn-success-cta" onclick="closeConnectModal()">Home</a>
+                        <a href="index.html#services" class="btn-success-cta" onclick="closeConnectModal()">Explore our
+                            Services</a>
+                        <a href="index.html#calculators" class="btn-success-cta" onclick="closeConnectModal()">Explore
+                            Calculators</a>
+                    </div>
                 </div>
+
             </div>
         </div>
     </div>
 
-    <!-- Partner Modal -->
+    <!-- Partner Modal Structure (Mirrors Client Modal) -->
     <div id="partnerModalOverlay" class="modal-overlay">
         <div class="modal-box">
-            <!-- Left Column: 40% Sidebar (Green) -->
+            <!-- Left Column -->
             <div class="modal-left">
                 <h2 class="modal-header-text text-fin">Fin</h2>
             </div>
 
-            <!-- Right Column: 70% Content (White) -->
+            <!-- Right Column -->
             <div class="modal-right">
-                <button class="close-modal-btn" onclick="closePartnerModal()">&times;</button>
-
+                <!-- Sticky Header -->
                 <div class="modal-header-wrapper">
-                    <h2 class="modal-header-text text-nomy">Join FinNomy</h2>
-                    <p class="modal-subline">Empower businesses together as a trusted partner</p>
+                    <span class="close-modal-btn" onclick="closePartnerModal()">&times;</span>
+                    <h2 class="modal-header-text text-nomy">Nomy Connect</h2>
+                    <p class="modal-subline">Aligning your expertise to deliver financial clarity</p>
                 </div>
 
-                <div class="modal-scroll-content">
-                    <!-- Section A: Personal Details -->
-                    <div class="form-grid">
-                        <div>
-                            <label class="form-label">Full Name*</label>
-                            <input type="text" id="partnerName" class="form-input" placeholder="Your Name" required>
-                            <span class="error-message">Name is required</span>
-                        </div>
-                        <div>
-                            <label class="form-label">Email*</label>
-                            <input type="email" id="partnerEmail" class="form-input" placeholder="name@example.com"
-                                required>
-                            <span class="error-message">Enter a valid email</span>
-                        </div>
-                    </div>
-
-                    <div class="form-grid">
-                        <div>
-                            <label class="form-label">Mobile Number*</label>
-                            <div class="input-group">
-                                <span class="prefix-box">+91</span>
-                                <input type="tel" id="partnerMobile" class="form-input" placeholder="9876543210"
-                                    maxlength="10" required>
+                <!-- Scrollable Content -->
+                <div class="modal-scroll-content" id="partnerFormContent">
+                    <div class="form-container">
+                        <!-- Partner Form Fields -->
+                        <div class="form-grid">
+                            <div>
+                                <label for="partnerName" class="form-label">Full Name*</label>
+                                <input type="text" class="form-input" id="partnerName" placeholder="Enter your name">
+                                <span class="error-message">Name is required</span>
                             </div>
-                            <span class="error-message" style="margin-top: -1.2rem; margin-bottom: 1.2rem;">Mobile is
-                                required</span>
+                            <div>
+                                <label for="partnerCompany" class="form-label">Company Name*</label>
+                                <input type="text" class="form-input" id="partnerCompany"
+                                    placeholder="Enter company name">
+                                <span class="error-message">Company is required</span>
+                            </div>
                         </div>
+
+                        <div class="form-grid">
+                            <div>
+                                <label for="partnerEmail" class="form-label">Email*</label>
+                                <input type="email" class="form-input" id="partnerEmail"
+                                    placeholder="Work email preferred">
+                                <span class="error-message">Valid email is required</span>
+                            </div>
+
+                            <!-- Mobile Number with Flex Layout for Prefix -->
+                            <div>
+                                <label for="partnerMobile" class="form-label">Mobile Number*</label>
+                                <div class="input-group">
+                                    <span class="prefix-box">
+                                        <img src="https://flagcdn.com/w20/in.png" alt="India Flag"
+                                            style="width: 20px; height: 15px; margin-right: 5px;">
+                                        +91
+                                    </span>
+                                    <input type="tel" class="form-input" id="partnerMobile"
+                                        placeholder="Enter mobile number" style="margin-bottom: 0;">
+                                </div>
+                                <span class="error-message">Valid 10-digit number is required</span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div>
+                                <label for="partnerSocial" class="form-label">Social Media Link</label>
+                                <input type="url" class="form-input" id="partnerSocial"
+                                    placeholder="Paste your LinkedIn or Twitter URL">
+                            </div>
+
+                            <div>
+                                <label for="partnerWebsite" class="form-label">Website URL</label>
+                                <input type="url" class="form-input" id="partnerWebsite"
+                                    placeholder="https://yourwebsite.com">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div>
+                                <label for="partnerProfession" class="form-label">Profession*</label>
+                                <select class="form-input" id="partnerProfession" style="background-color: #f8f9fa;">
+                                    <option value="" disabled selected>Select Profession</option>
+                                    <option value="CA">Chartered Accountant (CA)</option>
+                                    <option value="CS">Company Secretary (CS)</option>
+                                    <option value="Legal">Legal Expert</option>
+                                    <option value="Business Consultant">Business Consultant</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="error-message">Profession is required</span>
+                            </div>
+
+                            <!-- Conditionally Enabled "Others" Input -->
+                            <div>
+                                <label class="form-label">&nbsp;</label>
+                                <!-- Empty label to align input with adjacent dropdown -->
+                                <input aria-label="Your profession, if Other" type="text" class="form-input" id="partnerOtherInput"
+                                    placeholder="Please specify if Other" disabled style="border-color: #ddd;">
+                                <span class="error-message">Please specify your profession</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label class="form-label">Primary Services Offered* <span
+                                    style="font-weight: 400; font-size: 0.8rem; color: #666;">(Select max 3 in order of
+                                    priority)</span></label>
+                            <div id="services-checkbox-container" class="services-checkbox-grid">
+                                <!-- Accounting & Financial Management -->
+                                <div class="service-category">
+                                    <h4 class="category-title">Accounting & Financial Management</h4>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Accounting & Bookkeeping">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Accounting & Bookkeeping</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Financial Planning & Analysis (FP&A)">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Financial Planning & Analysis (FP&A)</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Cost Management">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Cost Management</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="MIS & Reporting">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">MIS & Reporting</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Internal Controls">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Internal Controls</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Business Management Support">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Business Management Support</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                </div>
+
+                                <!-- Compliance & Legal -->
+                                <div class="service-category">
+                                    <h4 class="category-title">Compliance & Legal</h4>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="GST Compliance">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">GST Compliance</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Income Tax Compliance">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Income Tax Compliance</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="ROC / MCA Filings">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">ROC / MCA Filings</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Audit & Certifications">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Audit & Certifications</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Litigation Support">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Litigation Support</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                </div>
+
+                                <!-- Tax & Wealth Planning -->
+                                <div class="service-category">
+                                    <h4 class="category-title">Tax & Wealth Planning</h4>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Tax Planning">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Tax Planning</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Investment Planning">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Investment Planning</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Retirement Planning">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Retirement Planning</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                </div>
+
+                                <!-- Business & Growth Services -->
+                                <div class="service-category">
+                                    <h4 class="category-title">Business & Growth Services</h4>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Startup Services">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Startup Services</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Business Growth & Strategy">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Business Growth & Strategy</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Valuation">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Valuation</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Subsidy Advisory">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Subsidy Advisory</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                    <label class="service-checkbox-item">
+                                        <input type="checkbox" value="Virtual CFO & Strategic Advisory">
+                                        <span class="checkmark"></span>
+                                        <span class="service-name">Virtual CFO & Strategic Advisory</span>
+                                        <span class="rank-badge"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <span class="error-message" id="serviceErrorMsg">Select at least one service (Max 3)</span>
+                        </div>
+
                         <div>
-                            <label class="form-label">Firm / Practice Name (If applicable)</label>
-                            <input type="text" id="partnerFirm" class="form-input" placeholder="Firm or Practice Name">
+                            <label for="partnerIntro" class="form-label">Brief Intro*</label>
+                            <textarea class="form-textarea" id="partnerIntro" style="height: 150px;"
+                                placeholder="Tell us about your expertise (Max 500 words)."></textarea>
+                            <span class="error-message">Intro is required</span>
                         </div>
+
+                        <!-- Consent -->
+                        <div style="display: flex; align-items: center; gap: 10px; margin-top: 20px;">
+                            <input type="checkbox" id="partnerConsent" class="consent-checkbox">
+                            <label for="partnerConsent" class="consent-label"
+                                style="display: inline; margin-bottom: 0;">I agree to FinNomy’s Privacy Policy and
+                                consent to being contacted.</label>
+                        </div>
+
+                        <button id="btnPartnerSubmit" class="btn-submit-request" disabled
+                            style="margin-top: 30px;">Submit Partner Request</button>
                     </div>
-
-                    <!-- Section B: Professional Details -->
-                    <div class="form-grid">
-                        <div>
-                            <label class="form-label">Professional Qualification*</label>
-                            <select id="partnerQual" class="form-input" style="appearance: auto;" required>
-                                <option value="" disabled selected>Select Qualification</option>
-                                <option>Chartered Accountant (CA)</option>
-                                <option>Company Secretary (CS)</option>
-                                <option>Cost & Management Accountant (CMA)</option>
-                                <option>Advocate / Legal Professional</option>
-                                <option>SEBI Registered Intermediary</option>
-                                <option>Certified Financial Planner (CFP)</option>
-                                <option>Other Financial / Business Consultant</option>
-                            </select>
-                            <span class="error-message">Please select a qualification</span>
-                        </div>
-                        <div>
-                            <label class="form-label">Years of Experience*</label>
-                            <input type="number" id="partnerExp" class="form-input" placeholder="e.g. 5" min="0"
-                                required>
-                            <span class="error-message">Experience is required</span>
-                        </div>
-                    </div>
-
-                    <div class="form-grid">
-                        <div>
-                            <label class="form-label">City / Primary Location*</label>
-                            <input type="text" id="partnerLocation" class="form-input" placeholder="e.g. Mumbai, Delhi"
-                                required>
-                            <span class="error-message">Location is required</span>
-                        </div>
-                        <div>
-                            <label class="form-label">Membership / Reg. Number (Optional)</label>
-                            <input type="text" id="partnerRegNo" class="form-input"
-                                placeholder="ICAI / ICSI / Bar Council Reg No.">
-                        </div>
-                    </div>
-
-                    <div class="form-grid">
-                        <div>
-                            <label class="form-label">LinkedIn Profile URL</label>
-                            <input type="url" id="partnerLinkedIn" class="form-input"
-                                placeholder="https://linkedin.com/in/...">
-                        </div>
-                        <div>
-                            <label class="form-label">Website URL</label>
-                            <input type="url" id="partnerWebsite" class="form-input" placeholder="https://...">
-                        </div>
-                    </div>
-
-                    <!-- Section C: Area of Expertise -->
-                    <label class="form-label" style="margin-top: 1rem;">Primary Areas of Practice* (Select all that
-                        apply)</label>
-                    <div class="checkbox-group-grid">
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Accounting & Bookkeeping">
-                            <span class="service-name">Accounting & Bookkeeping</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="GST & Indirect Taxation">
-                            <span class="service-name">GST & Indirect Taxation</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Income Tax & Direct Taxation">
-                            <span class="service-name">Income Tax & Direct Taxation</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Corporate Law & ROC Filings">
-                            <span class="service-name">Corporate Law & ROC Filings</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Statutory & Internal Audit">
-                            <span class="service-name">Statutory & Internal Audit</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Legal Drafting & Contracts">
-                            <span class="service-name">Legal Drafting & Contracts</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Startup Advisory & Valuations">
-                            <span class="service-name">Startup Advisory & Valuations</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Cross-Border / NRI Taxation">
-                            <span class="service-name">Cross-Border / NRI Taxation</span>
-                        </label>
-                        <label class="service-checkbox-item">
-                            <input type="checkbox" name="partnerExpertise" value="Wealth & Estate Planning">
-                            <span class="service-name">Wealth & Estate Planning</span>
-                        </label>
-                    </div>
-                    <span id="partnerExpertiseError" class="error-message"
-                        style="display:none; margin-top:-0.5rem; margin-bottom:1rem;">Select at least one
-                        practice area</span>
-
-                    <!-- Section D: Short Bio -->
-                    <label class="form-label">Brief Note on Your Practice / How You'd Like to Collaborate</label>
-                    <textarea id="partnerBio" class="form-input" rows="3"
-                        placeholder="Tell us about your core strengths, clientele, or how you envision working with FinNomy..."
-                        style="margin-bottom: 1.5rem;"></textarea>
-
-                    <p style="font-size: 0.75rem; color: #64748B; margin-bottom: 1rem; line-height: 1.4;">
-                        Certain services, including auditing, certifications, valuation, investment advisory, and other
-                        regulated activities, are performed exclusively by qualified professionals who hold the
-                        necessary licenses, registrations, or statutory approvals under applicable laws.
-                    </p>
-
-                    <!-- Section E: Consent -->
-                    <div class="checkbox-wrapper">
-                        <input type="checkbox" id="partnerTerms" required>
-                        <label for="partnerTerms">I confirm that all information provided is accurate and I agree to
-                            FinNomy's <a href="javascript:void(0)" onclick="openTermsModal()">Terms of Service</a> & <a
-                                href="javascript:void(0)" onclick="openPrivacyModal()">Privacy Policy</a>.</label>
-                    </div>
-                    <span class="error-message" style="margin-top: -1rem; margin-bottom: 1rem;">You must confirm and
-                        accept terms</span>
-
-                    <button type="button" class="btn-submit" id="btnSubmitPartner" onclick="submitPartnerForm()">Apply
-                        to Join Network</button>
-                    <div id="partnerSuccessMsg" class="success-message" style="display: none;">Thank you for applying!
-                        Our onboarding team will review your details and reach out within 2 business days.</div>
                 </div>
-            </div>
-        </div>
-    </div>
+
+                <!-- Partner Success Screen -->
+                <div id="partnerSuccessScreen" class="success-container" style="display: none;">
+                    <h2 class="success-title">Thank you <span id="partner-name-display"></span> for showing interest
+                        in
+                        FinNomy.</h2>
+                    <p class="success-body">We’ll email the next steps.</p>
+                    <div class="success-cta-row">
+                        <a href="index.html#home" class="btn-success-cta" onclick="closePartnerModal()">Home</a>
+                        <a href="index.html#services" class="btn-success-cta" onclick="closePartnerModal()">Explore our
+                            Services</a>
+                        <a href="index.html#calculators" class="btn-success-cta" onclick="closePartnerModal()">Explore
+                            Calculators</a>
+                    </div>
+                </div>
+            </div> <!-- End modal-right -->
+        </div> <!-- End modal-box -->
+    </div> <!-- End partnerModalOverlay -->
 
     <!-- Privacy Policy Modal -->
     <div id="privacyModal" class="modal-overlay" style="display: none;">

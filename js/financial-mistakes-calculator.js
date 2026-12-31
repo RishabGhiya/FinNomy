@@ -289,42 +289,38 @@
             return;
         }
 
+        const btnLabel = btn ? btn.textContent : '';
         if (btn) {
             btn.disabled = true;
             btn.textContent = 'Sending Audit Report...';
         }
 
-        const totalRec = document.getElementById('totalRecoverableVal') ? document.getElementById('totalRecoverableVal').textContent : '₹23.80 Lakhs';
-        const recSip = document.getElementById('recoverableSipVal') ? document.getElementById('recoverableSipVal').textContent : '₹8,500/mo';
+        const cfmText = (id) => {
+            const el = document.getElementById(id);
+            return el ? el.innerText : '';
+        };
+        const cfmMoney = (id) => {
+            const el = document.getElementById(id);
+            return '₹' + (Number(el ? el.value : 0) || 0).toLocaleString('en-IN');
+        };
 
-        const templateParams = {
+        window.finnomySendReport({
             user_name: name,
             user_email: email,
             user_phone: phone,
-            calc_type: "Common Financial Mistakes Loss Audit",
-            total_recoverable: totalRec,
-            recoverable_sip: recSip,
-            lazy_money_summary: document.getElementById('cfmTextLazy') ? document.getElementById('cfmTextLazy').innerText : '',
-            daily_leak_summary: document.getElementById('cfmTextLeak') ? document.getElementById('cfmTextLeak').innerText : '',
-            delay_cost_summary: document.getElementById('cfmTextLate') ? document.getElementById('cfmTextLate').innerText : '',
-            no_cost_emi_summary: document.getElementById('cfmTextEmi') ? document.getElementById('cfmTextEmi').innerText : ''
-        };
-
-        if (typeof emailjs !== 'undefined') {
-            emailjs.send('service_default', 'template_report', templateParams)
-                .then(() => {
-                    if (btn) btn.style.display = 'none';
-                    if (successMsg) successMsg.style.display = 'block';
-                })
-                .catch(() => {
-                    // Fallback visual success
-                    if (btn) btn.style.display = 'none';
-                    if (successMsg) successMsg.style.display = 'block';
-                });
-        } else {
-            if (btn) btn.style.display = 'none';
-            if (successMsg) successMsg.style.display = 'block';
-        }
+            calculator_name: 'Common Financial Mistakes Loss Audit',
+            label_1: 'Total Recoverable',
+            val_1: cfmText('totalRecoverableVal'),
+            label_2: 'Recoverable Monthly SIP',
+            val_2: cfmText('recoverableSipVal'),
+            label_3: 'Idle Cash',
+            val_3: cfmMoney('cfmInputIdleCash'),
+            advisor_fix: '<strong>1. Lazy Money</strong><br>' + cfmText('cfmTextLazy')
+                + '<br><br><strong>2. Daily Leaks</strong><br>' + cfmText('cfmTextLeak')
+                + '<br><br><strong>3. Yearly Cost of Delay</strong><br>' + cfmText('cfmTextLate')
+                + "<br><br><strong>4. The 'No-Cost' Trap</strong><br>" + cfmText('cfmTextEmi'),
+            inputs_summary: `Income: ${cfmMoney('cfmInputIncome')} | Idle Cash: ${cfmMoney('cfmInputIdleCash')} | Daily Leak: ${cfmMoney('cfmInputDailySpend')} | SIP Target: ${cfmMoney('cfmInputSip')}`
+        }, btn, successMsg, btnLabel);
     };
 
     // High-Value Advisory Submission
@@ -332,23 +328,28 @@
         const name = document.getElementById('cfmHvName') ? document.getElementById('cfmHvName').value.trim() : '';
         const email = document.getElementById('cfmHvEmail') ? document.getElementById('cfmHvEmail').value.trim() : '';
         const phone = document.getElementById('cfmHvMobile') ? document.getElementById('cfmHvMobile').value.trim() : '';
+        const desc = document.getElementById('cfmHvDesc') ? document.getElementById('cfmHvDesc').value.trim() : '';
         const btn = document.getElementById('btnCfmHvSubmit');
         const successMsg = document.getElementById('cfmHvSuccess');
 
-        if (!name || !email || !phone) {
-            alert('Please fill out all required fields.');
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{10}$/.test(phone)) {
+            alert('Please fill in your name, a valid email and a 10-digit mobile number.');
             return;
         }
 
+        const btnLabel = btn ? btn.textContent : '';
         if (btn) {
             btn.disabled = true;
             btn.textContent = 'Submitting Request...';
         }
 
-        setTimeout(() => {
-            if (btn) btn.style.display = 'none';
-            if (successMsg) successMsg.style.display = 'flex';
-        }, 800);
+        window.finnomySendConsultation({
+            name: name,
+            email: email,
+            mobile: phone,
+            service: 'High-Value Wealth Diagnostic',
+            description: desc || 'Consultation request from the Financial Mistakes page'
+        }, btn, successMsg, btnLabel);
     };
 
     // DOM Ready
@@ -357,6 +358,38 @@
         calculateCFM();
         initFactRotation();
         initToolsCarousel();
+        initMobileMenu();
     });
+
+    function initMobileMenu() {
+        // Mobile Hamburger Menu
+        const hamburger = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            navLinks.querySelectorAll('a:not(.nav-link-tools)').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+            document.addEventListener('click', (event) => {
+                if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        }
+
+        // Tools and footer dropdowns on mobile
+        document.querySelectorAll('.dropdown .nav-link-tools, .footer-dropdown > span').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1024) {
+                    e.preventDefault();
+                    toggle.parentElement.classList.toggle('active');
+                }
+            });
+        });
+    }
 
 })();

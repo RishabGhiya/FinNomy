@@ -6,14 +6,34 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Initialize EmailJS
-    if (typeof emailjs !== 'undefined') {
-        try {
-            emailjs.init("YOUR_EMAILJS_PUBLIC_KEY");
-        } catch (e) {
-            console.warn("EmailJS init note:", e);
-        }
+    // Mobile Hamburger Menu
+    const hamburger = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a:not(.nav-link-tools)').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        document.addEventListener('click', (event) => {
+            if (!navLinks.contains(event.target) && !hamburger.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
     }
+
+    // Tools and footer dropdowns on mobile
+    document.querySelectorAll('.dropdown .nav-link-tools, .footer-dropdown > span').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024) {
+                e.preventDefault();
+                toggle.parentElement.classList.toggle('active');
+            }
+        });
+    });
 
     // 2. State & Goals Data Store
     let mgseGoals = [
@@ -561,7 +581,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <div style="flex: 1;">
                             <div class="goal-name-wrap">
                                 <div class="goal-color-dot" style="background: ${g.color || '#94A3B8'};"></div>
-                                <input type="text" class="goal-name-input" value="${g.name}" onchange="mgseUpdateGoal(${g.id}, 'name', this.value)">
+                                <input aria-label="Goal name" type="text" class="goal-name-input" value="${g.name}" onchange="mgseUpdateGoal(${g.id}, 'name', this.value)">
                             </div>
                             <div class="goal-badge-priority" style="color: ${priorityColor};">
                                 ${priorityBadgeText}
@@ -569,7 +589,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             <div class="goal-cost-controls">
                                 <span style="color: #94A3B8; font-size: 0.85rem; font-weight: 600;">Cost: ₹</span>
                                 <button class="cost-adjust-btn" onclick="mgseAdjustCost(${g.id}, -10000)">-</button>
-                                <input type="text" class="goal-cost-input"
+                                <input aria-label="Goal cost today" type="text" class="goal-cost-input"
                                     value="${new Intl.NumberFormat('en-IN').format(g.cost)}"
                                     onfocus="this.value = this.value.replace(/,/g, '')"
                                     onblur="mgseUpdateGoal(${g.id}, 'cost', this.value)">
@@ -581,12 +601,12 @@ document.addEventListener('DOMContentLoaded', function () {
                             </div>
                         </div>
                         <div class="goal-actions-group">
-                            <select class="goal-select-priority" onchange="mgseUpdateGoal(${g.id}, 'priority', this.value)" style="border-color: ${priorityColor}; color: ${priorityColor};">
+                            <select aria-label="Goal priority" class="goal-select-priority" onchange="mgseUpdateGoal(${g.id}, 'priority', this.value)" style="border-color: ${priorityColor}; color: ${priorityColor};">
                                 <option value="Essential" ${g.priority === 'Essential' ? 'selected' : ''}>Essential</option>
                                 <option value="Important" ${g.priority === 'Important' ? 'selected' : ''}>Important</option>
                                 <option value="Lifestyle" ${g.priority === 'Lifestyle' ? 'selected' : ''}>Lifestyle</option>
                             </select>
-                            <select class="goal-select-status" onchange="mgseToggleGoal(${g.id})">
+                            <select aria-label="Include this goal" class="goal-select-status" onchange="mgseToggleGoal(${g.id})">
                                 <option value="on" ${g.active ? 'selected' : ''}>Active</option>
                                 <option value="off" ${!g.active ? 'selected' : ''}>Paused</option>
                             </select>
@@ -597,7 +617,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 14px;">
                         <div>
                             <label style="display: block; font-size: 0.82rem; color: #64748B; margin-bottom: 4px; font-weight: 600;">Time Horizon: <strong style="color: #0F172A;">${g.years} Years</strong></label>
-                            <input type="range" class="custom-range-slider" min="1" max="40" value="${g.years}" oninput="mgseUpdateGoal(${g.id}, 'years', this.value)">
+                            <input aria-label="Years to goal" type="range" class="custom-range-slider" min="1" max="40" value="${g.years}" oninput="mgseUpdateGoal(${g.id}, 'years', this.value)">
                         </div>
                         <div style="text-align: right;">
                             <span style="display: block; font-size: 0.75rem; color: #64748B; text-transform: uppercase; font-weight: 600;">Future Target</span>
@@ -704,6 +724,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (hasError) return;
 
+        const btnLabel = btn.innerText;
         btn.disabled = true;
         btn.innerText = "⏳ Sending Multi-Goal Roadmap...";
 
@@ -748,7 +769,7 @@ document.addEventListener('DOMContentLoaded', function () {
             user_phone: userPhone,
             calculator_name: "Multi-Goal Wealth Planner 🗺️",
             website_url: window.location.href,
-            return_url: "https://finnomy.com/multi-goal-planner.html",
+            return_url: "https://www.finnomy.com/multi-goal-planner.html",
             label_1: "Total Goal Cost (Today)",
             val_1: formatMgseCurr(totalToday),
             label_2: "Future Inflated Target",
@@ -759,32 +780,7 @@ document.addEventListener('DOMContentLoaded', function () {
             inputs_summary: `Take-Home: ₹${new Intl.NumberFormat('en-IN').format(getMgseNum('mgseIncome'))}/mo | Living Exp: ₹${new Intl.NumberFormat('en-IN').format(getMgseNum('mgseExpenses'))}/mo | ROI: ${getMgseNum('mgseReturns')}% | Inflation: ${getMgseNum('mgseInflation')}% | Step-Up: ${getMgseNum('mgseStepup')}%`
         };
 
-        if (typeof emailjs !== 'undefined') {
-            emailjs.send('service_default', 'template_general_report', templateParams)
-                .then(() => {
-                    btn.innerText = "✅ Report Sent!";
-                    if (successMsg) {
-                        successMsg.style.display = 'flex';
-                        successMsg.innerText = "✅ Personalized Multi-Goal Blueprint dispatched to your inbox!";
-                    }
-                })
-                .catch(err => {
-                    console.warn("EmailJS send fallback:", err);
-                    btn.innerText = "✅ Strategy Saved!";
-                    if (successMsg) {
-                        successMsg.style.display = 'flex';
-                        successMsg.innerText = "✅ Strategy generated successfully!";
-                    }
-                });
-        } else {
-            setTimeout(() => {
-                btn.innerText = "✅ Report Sent!";
-                if (successMsg) {
-                    successMsg.style.display = 'flex';
-                    successMsg.innerText = "✅ Personalized Multi-Goal Blueprint dispatched to your inbox!";
-                }
-            }, 800);
-        }
+        window.finnomySendReport(templateParams, btn, successMsg, btnLabel);
     };
 
     // Attach listeners and run initial render
