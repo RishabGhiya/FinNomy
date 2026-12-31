@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Knomy Privacy Policy | FinNomy™</title>
-  <meta name="description" content="Official Privacy Policy for Knomy (Know Your Money) by FinNomy — 100% local-first personal finance app with Google Drive appDataFolder backup compliance and zero ad telemetry.">
+  <meta name="description" content="Official Privacy Policy for Knomy (Know Your Money) by FinNomy — what stays on your phone, what an optional Google Drive backup holds, and how to delete your data.">
   <link rel="canonical" href="https://finnomy.com/knomy-privacy-policy.html">
   <link rel="icon" type="image/png" href="assets/logo-nav.png">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
@@ -61,7 +61,7 @@
         </div>
       </div>
       <h1 class="hero-title" style="font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 10px;">Knomy Privacy Policy</h1>
-      <p class="hero-subtitle" style="margin-bottom: 0; max-width: 100%;">Complete privacy disclosure for Knomy (Package ID: <code>com.finnomy.knomy</code>), engineered on a 100% local-first financial architecture by FinNomy™ so you can Know Your Money safely without server surveillance or data sharing.</p>
+      <p class="hero-subtitle" style="margin-bottom: 0; max-width: 100%;">Complete privacy disclosure for Knomy (Package ID: <code>com.finnomy.knomy</code>), by FinNomy™. Your money records are kept on your own phone, and this page explains the few times anything leaves it.</p>
     </div>
   </section>
 
@@ -74,7 +74,7 @@
             <img src="assets/knomy_logo_mark.png" alt="Knomy Icon" style="width:30px; height:30px; background:#FFFFFF; border:1px solid #CFE0FA; border-radius:8px; padding:3px;">
             <h2>Knomy — Privacy Policy</h2>
           </div>
-          <span class="legal-doc-meta">Effective Date: December 2026 &nbsp;|&nbsp; App: Knomy (Know Your Money)</span>
+          <span class="legal-doc-meta">Effective Date: 31 December 2026 &nbsp;|&nbsp; App: Knomy (Know Your Money)</span>
         </div>
 
         <div class="legal-doc-body">
@@ -86,8 +86,9 @@
           <h3>1. LOCAL-FIRST ARCHITECTURE &amp; ZERO SERVER COLLECTION</h3>
           <p>Unlike cloud-dependent expense trackers, Knomy does <strong>not</strong> run a central database storing your personal ledger:</p>
           <ul>
-            <li>All bank accounts, credit card limits, cash wallets, transactions, recurring SIP/EMI schedules, loans, amortization schedules, mutual funds, bonds, split receivables, budgets, and goals reside exclusively inside an encrypted SQLite database and OS-protected secure storage (Android Keystore / Apple Keychain) stored locally on your device.</li>
-            <li>Knomy contains <strong>zero third-party advertising SDKs, zero behavioural ad profiling, zero Advertising ID collection (AAID / IDFA), zero Firebase Analytics, and zero third-party telemetry SDKs</strong>.</li>
+            <li>All bank accounts, credit card limits, cash wallets, transactions, recurring SIP/EMI schedules, loans, amortization schedules, mutual funds, bonds, split receivables, budgets, and goals are kept in a database inside Knomy’s private storage area on your device, which the operating system keeps closed to other apps. Your PIN hash and, if you turn on automatic backup, your backup password are kept in OS-protected secure storage (Android Keystore / Apple Keychain).</li>
+            <li><strong>Analytics and tracking:</strong> Knomy contains no analytics tools, does not collect your Advertising ID (AAID / IDFA), and does not build advertising profiles about you.</li>
+            <li><strong>Advertising:</strong> The current version of Knomy does not show advertisements. We may show advertisements in some versions or plans in the future. Before we do, we will update this Policy to say which advertising partner is used and what information it receives, and ask for your consent where the law requires it. Your financial records, SMS messages, bank statements, and Google user data will not be used to choose advertisements or be given to advertisers.</li>
             <li>FinNomy has zero remote access to your financial ledger, balances, or transaction descriptions.</li>
           </ul>
 
@@ -100,26 +101,27 @@
 
           <h3>3. DEVICE PERMISSIONS, PLATFORM DIFFERENCES &amp; WHY KNOMY REQUESTS THEM</h3>
           <p>Every permission requested by Knomy is optional, contextual, and processed strictly locally on your device:</p>
-          <p><strong>3.1 SMS Access (Android Only — <code>READ_SMS</code> &amp; <code>RECEIVE_SMS</code>):</strong> Used strictly on-device when explicitly enabled by you solely to power Knomy’s core <strong>Personal Expense &amp; Financial Transaction Manager</strong> feature by detecting automated bank/card transaction alerts (debit, credit, UPI, card spend, EMI) and staging them inside Knomy’s <strong>Review Inbox</strong>. Personal human messages, contacts, promotional marketing SMS, and verification OTPs are automatically ignored. <strong>Raw SMS messages stay strictly on your Android device and are never uploaded to FinNomy servers, never synced to Google Drive, never shared with third parties, and never used for advertising, credit scoring, or loan underwriting.</strong> Note: iOS versions do not access or read SMS messages.</p>
+          <p><strong>3.1 SMS Access (Android Only — <code>READ_SMS</code> &amp; <code>RECEIVE_SMS</code>):</strong> Used strictly on-device when explicitly enabled by you solely to power Knomy’s core <strong>Personal Expense &amp; Financial Transaction Manager</strong> feature by detecting automated bank/card transaction alerts (debit, credit, UPI, card spend, EMI) and staging them inside Knomy’s <strong>Review Inbox</strong>. Personal human messages, contacts, promotional marketing SMS, and verification OTPs are automatically ignored. <strong>SMS messages are read and processed on your Android device. They are never uploaded to FinNomy servers, never shared with third parties, and never used for advertising, credit scoring, or loan underwriting.</strong> The text of a bank alert staged in your Review Inbox is saved with that entry. If you turn on backup, this text is part of the backup, which is encrypted on your phone with your own backup password before it is saved to your Google Drive. Note: iOS versions do not access or read SMS messages.</p>
           <p><strong>3.2 File, Document &amp; PDF Statement Import (Android &amp; iOS):</strong> When you import bank or credit card statements (PDF, CSV, XLSX, including password-protected PDFs), file decryption and table parsing execute entirely inside local device memory. Statement passwords are used solely in volatile RAM during parsing and are never persisted or transmitted.</p>
           <p><strong>3.3 Camera &amp; Photo Library / Attachments (Android &amp; iOS):</strong> Requested only when you explicitly capture or pick a bill receipt photo for a transaction or attach an optional screenshot to a Support / Problem Report inquiry. Knomy never scans your photo library in the background.</p>
           <p><strong>3.4 Biometrics &amp; App Lock Hardware (Android Biometric Prompt / Apple Face ID &amp; Touch ID):</strong> Used strictly through your device’s native biometric keystore alongside your 4-digit hashed PIN and customizable auto-lock timeout (including Immediate background lock). Biometric templates stay inside your phone’s Trusted Execution Environment / Secure Enclave and are never readable by Knomy or FinNomy.</p>
-          <p><strong>3.5 Local Notifications, App Update Broadcasts, Boot Persistence &amp; Battery Optimization:</strong> Local alerts (9:00 AM EMI/SIP reminders and 9:00 PM check-in) operate strictly on-device using <code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>, and optional <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>. When optional <strong>App Updates &amp; Announcements</strong> notifications are enabled in Notification Settings, Knomy registers a Firebase Cloud Messaging (FCM) push token solely to receive general broadcast update announcements via the topic <code>knomy_announcements</code> — zero personal financial balances, accounts, or transaction data are ever associated with push messaging, and you may opt out anytime via the Notification Settings toggle.</p>
+          <p><strong>3.5 Local Notifications, App Update Broadcasts, Boot Persistence &amp; Battery Optimization:</strong> Local alerts (9:00 AM EMI/SIP reminders and 9:00 PM check-in) operate strictly on-device using <code>POST_NOTIFICATIONS</code> and <code>RECEIVE_BOOT_COMPLETED</code>. Knomy may also open your phone’s battery settings page so that you can choose to let reminders run in the background. <strong>App Updates &amp; Announcements</strong> are on when you first install Knomy and can be turned off in Notification Settings. While they are on, Knomy registers a Firebase Cloud Messaging (FCM) push token solely to receive general broadcast update announcements via the topic <code>knomy_announcements</code> — zero personal financial balances, accounts, or transaction data are ever associated with push messaging, and you may opt out anytime via the Notification Settings toggle.</p>
 
           <hr>
 
           <h3>4. GOOGLE SIGN-IN, FIREBASE AUTHENTICATION &amp; GOOGLE DRIVE BACKUP (<code>drive.appdata</code>)</h3>
           <p>Knomy offers an optional cloud backup feature powered by your personal Google Account and Firebase Authentication:</p>
           <ul>
-            <li><strong>Account Identifiers Collected When Signed In:</strong> Basic Google profile identification (<code>email</code>, display name, profile photo URL, and Firebase Authentication UID / OAuth session token) used strictly to authenticate your identity and link your encrypted backup snapshot inside your Google Drive.</li>
+            <li><strong>Account Identifiers Collected When Signed In:</strong> If you sign in with Google: your <code>email</code>, display name, profile photo URL, and Firebase Authentication UID / OAuth session token. If you sign up with an email address and password: your email address, name, and Firebase Authentication UID; the password is handled by Firebase Authentication, a Google service. These are used only to confirm who you are and to link your encrypted backup inside your Google Drive.</li>
             <li><strong>Restricted Drive Scope (<code>https://www.googleapis.com/auth/drive.appdata</code>):</strong> Knomy can only read, write, and delete encrypted backup snapshots and local vault recovery files that Knomy itself created inside your hidden Google Drive <code>appDataFolder</code>. Knomy cannot see, search, list, or access your personal Drive files, Photos, Docs, or other folders.</li>
+            <li><strong>Your Backup Password:</strong> Backups are encrypted on your phone (AES-256) with a password that you choose. FinNomy does not receive this password and cannot open or recover a backup without it.</li>
             <li><strong>Google API Limited Use Compliance:</strong> Knomy’s use and transfer of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color:#0B63D8; font-weight:600;">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is never sold, never shared with data brokers, never used for advertising or credit profiling, and never used to train generalized AI/ML models.</li>
           </ul>
 
           <hr>
 
           <h3>5. ASK KNOMY &amp; DETERMINISTIC PRIVACY</h3>
-          <p>When Ask Knomy features are enabled so you can query and Know Your Money conversationally, verified mathematical totals are computed deterministically on-device. You can toggle Ask Knomy off or clear local conversational history at any time from <strong>Privacy &amp; Data Control</strong> inside the app. Your financial records are never used to train public AI models.</p>
+          <p>When Ask Knomy features are enabled so you can query and Know Your Money conversationally, verified mathematical totals are computed deterministically on-device. You can turn Ask Knomy off or clear your chats at any time from <strong>Privacy</strong> inside the app. Your financial records are never used to train public AI models.</p>
 
           <hr>
 
@@ -128,25 +130,25 @@
 
           <hr>
 
-          <h3>7. SUPPORT REQUESTS &amp; PROBLEM REPORTS</h3>
+          <h3>7. SUPPORT REQUESTS &amp; PROBLEM REPORTS (WEB3FORMS)</h3>
           <p>When you voluntarily submit a <strong>Contact Support</strong> message or <strong>Problem Report</strong> from Help &amp; Support inside Knomy:</p>
           <ul>
-            <li>Only the description, issue category, optional steps to reproduce, non-personal diagnostic metadata (app version, device model, and OS version read strictly on submission), and any screenshot you explicitly attach are transmitted via TLS to FinNomy support (<code>info.finnomy@gmail.com</code> / <code>contact.finnomy@gmail.com</code>).</li>
-            <li>Zero financial balances, zero transactions, zero SMS contents, zero PINs, and zero SQLite database files are ever included in support payloads.</li>
+            <li>Only the description, issue category, optional steps to reproduce, basic technical details (app version, platform such as Android, problem category, and the time of sending), and any screenshot you explicitly attach are transmitted over HTTPS/TLS via <strong>Web3Forms</strong> (<code>api.web3forms.com</code>) to FinNomy support (<code>info.finnomy@gmail.com</code> / <code>contact.finnomy@gmail.com</code>).</li>
+            <li>Knomy never adds your balances, transactions, SMS contents, PIN, or database to a support message. Only what you type or attach yourself is sent, so please check a screenshot for private details first.</li>
           </ul>
 
           <hr>
 
           <h3>8. DATA RETENTION, PORTABILITY, ACCOUNT &amp; DATA DELETION</h3>
-          <p><strong>8.1 Retention Windows:</strong> Local ledger data remains solely on your device until deleted by you (deleted ledger items enter a 30-day recoverable local Trash bin unless purged immediately). Optional encrypted backups in your Google Drive <code>appDataFolder</code> remain under your Google Account until deleted or overwritten by you. Support emails received by FinNomy are retained only as needed to resolve your inquiry (up to 12 months unless required by law).</p>
+          <p><strong>8.1 Retention Windows:</strong> Local ledger data remains solely on your device until deleted by you (deleted items stay in the local Trash for 7 days, where you can put them back, and are then erased automatically). Optional encrypted backups in your Google Drive <code>appDataFolder</code> remain under your Google Account until deleted or overwritten by you. Support emails received by FinNomy are retained only as needed to resolve your inquiry (up to 12 months unless required by law).</p>
           <p><strong>8.2 Data Portability:</strong> You may export your ledger anytime in standard CSV / backup snapshot formats protected by your app PIN.</p>
-          <p><strong>8.3 In-App Account &amp; Data Deletion:</strong> You can delete all local data and clear your signed-in session instantaneously inside Knomy using <strong>Settings → Privacy &amp; Data Control → Delete Account / Wipe Local Data</strong>, by uninstalling the app, and/or by revoking Knomy access inside your Google Account Security permissions and deleting app data from Google Drive Settings.</p>
+          <p><strong>8.3 In-App Account &amp; Data Deletion:</strong> Open <strong>Privacy → Delete my account</strong> inside Knomy. This deletes all records on your phone, your encrypted backups in Google Drive <code>appDataFolder</code>, and your Firebase Authentication account. Your phone needs internet to remove the backups and the sign-in; if either could not be reached, Knomy tells you what is left so that you can try again or write to us. Uninstalling Knomy removes the records on your phone only. It does not remove your Google Drive backups or your sign-in.</p>
           <p><strong>8.4 Web / Email Account &amp; Cloud Backup Deletion Request:</strong> Even without keeping the app installed, you may request permanent deletion of your Firebase Authentication UID record, Google sign-in association, and any support correspondence anytime by emailing <a href="mailto:info.finnomy@gmail.com" style="color:#0B63D8; font-weight:600;">info.finnomy@gmail.com</a> with the subject line <code>Knomy Account &amp; Data Deletion Request</code> from your registered email address. Verified requests are processed within <strong>7 business days</strong>.</p>
 
           <hr>
 
           <h3>9. SECURITY PRACTICES</h3>
-          <p>Knomy uses encrypted local key storage, salted SHA-256 PIN hashing, failed-attempt lockouts, app-switcher screenshot/background masking when PIN lock is active, and HTTPS/TLS transport encryption for optional authentication, support submissions, and Drive backups.</p>
+          <p>Knomy uses OS-protected key storage, salted SHA-256 PIN hashing, a short lockout after repeated wrong PIN attempts, a blank preview in the recent-apps list on Android 13 and later, AES-256 encryption for backups, and HTTPS/TLS for sign-in, support messages, and Drive backups. The records on your phone are protected by your phone’s own screen lock and storage protection, so please keep a screen lock on.</p>
 
           <hr>
 

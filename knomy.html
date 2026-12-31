@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>Knomy Personal Finance App | FinNomy™</title>
-  <meta name="description" content="Knomy by FinNomy — a 100% local-first personal finance, wealth, cashflow calendar, and SMS review inbox app for Android with Decoy Stealth Mode and private Google Drive backup.">
+  <meta name="description" content="Knomy by FinNomy is an Android money app that keeps your bills, bank messages, budgets, investments, loans and shared bills in one place, on your own phone.">
   <meta name="keywords" content="Knomy, FinNomy Knomy, personal finance app India, cashflow calendar, bond interest tracker, split expenses, offline expense tracker">
   <link rel="canonical" href="https://finnomy.com/knomy.html">
   <link rel="icon" type="image/png" href="assets/logo-nav.png">
@@ -14,11 +14,12 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://finnomy.com/knomy.html">
   <meta property="og:title" content="Knomy Personal Finance App | FinNomy™">
-  <meta property="og:description" content="Track accounts, cashflow calendar, SIPs, bonds, split expenses, budgets &amp; goals locally on your phone — zero ads, zero bank logins.">
-  <meta property="og:image" content="https://finnomy.com/assets/knomy_logo_horizontal.png">
+  <meta property="og:description" content="Bills, bank messages, budgets, investments and shared bills in one calm place, on your own phone.">
+  <meta property="og:image" content="https://finnomy.com/assets/knomy/knomy-share-1024x500.png">
 
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/knomy.css">
+  <link rel="stylesheet" href="styles/knomy-app.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -51,199 +52,133 @@
     </div>
   </nav>
 
-  <!-- 2. HERO SECTION (Overview Screen on Right) -->
-  <section class="hero-section" id="hero-section">
-    <div class="hero-container">
-      <div class="hero-text-col">
-        <div class="knomy-brand-lockup">
-          <div class="knomy-logo-badge">
-            <img src="assets/knomy_logo_mark.png" alt="Knomy Logo">
-          </div>
-          <div class="knomy-lockup-text">
-            <span class="knomy-wordmark"><span style="color:#0B63D8;">Kno</span><span style="color:#00B37E;">my</span></span>
-            <span class="knomy-tagline">Know Your Money</span>
-          </div>
-        </div>
-        <h1 class="hero-title">Know your money. Zero cloud leaks.</h1>
-        <p class="hero-subtitle">
-          Meet Knomy by FinNomy — a 100% local-first personal finance, wealth, and cashflow operating system for Android built so you truly <strong>Know Your Money</strong> across Indian banks, SMS &amp; PDF review inbox, SIPs, bonds, loans, splits, and Ask Knomy.
-        </p>
-
-        <div class="hero-btn-group">
-          <a href="#inside-the-app" class="btn-hero-primary">
-            <span>See Inside The App ↓</span>
-          </a>
-          <a href="#unique-features" class="btn-hero-secondary">
-            <span>Why Knomy Is Unique</span>
-          </a>
-        </div>
-
-        <div class="hero-trust-badges">
-          <span>🔒 100% On-Device SQLite</span>
-          <span>⚡ Zero Ads &amp; Telemetry</span>
-          <span>🕵️ Decoy Stealth Mode</span>
-        </div>
+  <!-- 2. HERO -->
+  <section class="kn-hero" id="hero-section">
+    <svg class="kn-road" viewBox="0 0 1440 300" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-20 230C240 120 420 300 720 210S1130 60 1460 170" stroke="#F2D9A6" stroke-width="56"/><path d="M-20 230C240 120 420 300 720 210S1130 60 1460 170" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="20 18"/></svg>
+    <div class="kn-wrap">
+      <div>
+        <div class="kn-brand"><span><img src="assets/knomy_logo_mark.png" alt=""></span><span>Knomy</span></div>
+        <h1>Know your money.</h1>
+        <p>Knomy is an Android app from FinNomy. It keeps your bills, bank messages, savings, loans and shared bills in one calm place. Your records stay on your phone. We never see them.</p>
+        <a href="#inside-the-app" class="kn-btn">See inside the app</a>
       </div>
-
-      <!-- Hero Visual: Real Knomy Overview Screenshot (Sample Figures) -->
-      <div class="hero-visual-wrap">
-        <div class="hero-real-phone-frame" aria-label="Knomy Overview Screen">
-          <img src="assets/knomy/hero-overview.jpg" alt="Knomy Overview Screen — Know Your Money">
-        </div>
+      <div class="kn-hero-phones">
+        <svg class="kn-guide" viewBox="86 309 176 254" aria-hidden="true"><path d="M254 384C261 382 262 387 257 391L152 517C133 540 117 561 101 562C90 562 86 553 89 541L111 469C124 431 148 411 182 405.5C212 400 234 390 254 384Z"/><circle cx="192" cy="353" r="44"/></svg>
+        <div class="kn-phone"><img src="assets/knomy/screens/overview.png" width="640" height="1235" alt="Knomy Overview: the month so far, payments coming up and investments"></div>
+        <div class="kn-phone"><img src="assets/knomy/screens/wallet.png" width="640" height="1235" alt="Knomy Accounts: an open wallet with bank, cash, investments, cards and loans"></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. INSIDE THE APP AUTO-SLIDER (Right-to-Left, 2-Second Interval) -->
-  <section class="landing-section-full section-grey" id="inside-the-app">
-    <div class="section-container">
-      <div class="section-header">
-        <span class="section-tag">Inside The App</span>
-        <h2 class="section-main-title">Explore Real Knomy Screens</h2>
-        <p class="section-main-subtitle">Auto-scrolling walkthrough of Review Inbox (SMS &amp; PDF scan), Cash Flow &amp; Net Worth Calendars, Ask Knomy, Link Bond &amp; Goals, Splits, Insights, Budgets &amp; Loans — hover any screen to pause.</p>
-      </div>
-
-      <div class="carousel-outer-wrapper">
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="knomyScreensCarouselTrack">
-
-            <!-- 1. Overview Dashboard -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/01_overview.jpg" alt="Knomy Overview Money Dashboard Screen">
-              </div>
-              <span class="screen-pill">Overview Dashboard</span>
-              <h3>Your Complete Money Dashboard</h3>
-              <p>See live cash flow, upcoming SIPs &amp; bills, investments, recent transactions, and insights in one view.</p>
-            </div>
-
-            <!-- 2. Cash Flow Calendar -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/02_cashflow_calendar.jpg" alt="Knomy Cash Flow Calendar Screen">
-              </div>
-              <span class="screen-pill">Cash Flow Calendar</span>
-              <h3>Your Money, Day by Day</h3>
-              <p>Track daily Income, Expenses, Net Invested &amp; upcoming projections across the entire month.</p>
-            </div>
-
-            <!-- 3. Income, Expense & Transfer Entry -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/03_income_expense_transfer.jpg" alt="Knomy Income Expense and Transfer Screen">
-              </div>
-              <span class="screen-pill">Smart Entry</span>
-              <h3>Income, Expense &amp; Transfer</h3>
-              <p>Record fast entries with auto-advance, built-in math keypad, friend splits, bond links &amp; Repeat/EMI rules.</p>
-            </div>
-
-            <!-- 4. Review Inbox (SMS & PDF Scanning) -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/04_review_inbox.jpg" alt="Knomy Review Inbox SMS and PDF Scanning Screen">
-              </div>
-              <span class="screen-pill">Auto-Scan Inbox</span>
-              <h3>Review Inbox (SMS &amp; PDF)</h3>
-              <p>Bank SMS alerts and password-protected PDFs queue for duplicate checks before touching any balance.</p>
-            </div>
-
-            <!-- 5. Ask Knomy -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/05_ask_knomy.jpg" alt="Ask Knomy Conversational Money Assistant Screen">
-              </div>
-              <span class="screen-pill">Ask Knomy</span>
-              <h3>Ask Me &amp; Know Your Money</h3>
-              <p>Ask natural questions on spend, budgets, net worth &amp; projections — backed by verified app math.</p>
-            </div>
-
-            <!-- 6. Advance Budgets -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/06_budget_tab.jpg" alt="Knomy Budgets Tab Screen">
-              </div>
-              <span class="screen-pill">Money Plan</span>
-              <h3>Budgets &amp; Subcategory Limits</h3>
-              <p>Monitor overall spending caps, category &amp; subcategory envelopes, daily burn pace &amp; rollover room.</p>
-            </div>
-
-            <!-- 7. Advance Goals -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/07_goals_tab.jpg" alt="Knomy Goals Tab Screen">
-              </div>
-              <span class="screen-pill">Financial Goals</span>
-              <h3>Milestones Linked to Wealth</h3>
-              <p>Link bank accounts or investments to goals and track exact monthly savings targets automatically.</p>
-            </div>
-
-            <!-- 8. Insights & Financial Health -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/08_insight_tab.jpg" alt="Knomy Insights Tab Screen">
-              </div>
-              <span class="screen-pill">Deep Insights</span>
-              <h3>Health Score &amp; Net Invested</h3>
-              <p>Analyze inflows vs outflows, daily burn rate, category trends, and your 4-pillar Financial Health Score.</p>
-            </div>
-
-            <!-- 9. Accounts & Balance Sheet -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/09_accounts_tab.jpg" alt="Knomy Accounts Tab Screen">
-              </div>
-              <span class="screen-pill">Balance Sheet</span>
-              <h3>Accounts, Net Worth &amp; Splits</h3>
-              <p>Unified view of Banks, Cards, Investments, Loans, Split Receivables &amp; Earmarked vs Free Cash.</p>
-            </div>
-
-            <!-- 10. Transactions Explorer -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/10_transactions_tab.jpg" alt="Knomy Transactions Tab Screen">
-              </div>
-              <span class="screen-pill">Ledger Explorer</span>
-              <h3>Transactions &amp; Smart Filters</h3>
-              <p>Filter by account, card, category, date range, or receipt tag with an immutable per-entry audit trail.</p>
-            </div>
-
-            <!-- 11. Recurring SIPs & EMIs -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/11_recurring.jpg" alt="Knomy Recurring SIPs Bills and EMIs Screen">
-              </div>
-              <span class="screen-pill">Recurring Engine</span>
-              <h3>Weekly, 15-Day &amp; Monthly SIPs</h3>
-              <p>Stay ahead of upcoming SIPs, bills, and EMIs with flexible date matching and past-due prompts.</p>
-            </div>
-
-            <!-- 12. Loans & Credit Cards -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/12_loans_and_cards.jpg" alt="Knomy Loans and Credit Cards Screen">
-              </div>
-              <span class="screen-pill">Debt &amp; Credit</span>
-              <h3>Loans, Cards &amp; Amortization</h3>
-              <p>Track credit utilization, billing cycles, due dates, and month-by-month Principal vs Interest schedules.</p>
-            </div>
-
-            <!-- 13. Privacy & Security -->
-            <div class="carousel-card app-slide-card">
-              <div class="screen-shot-frame">
-                <img src="assets/knomy/showcase/13_privacy_and_security.jpg" alt="Knomy Privacy and Security Screen">
-              </div>
-              <span class="screen-pill">Sovereign Privacy</span>
-              <h3>PIN, Biometrics &amp; Decoy Mode</h3>
-              <p>Protect balances with 4-digit PIN, Biometrics, Immediate lock, Decoy Stealth Mode &amp; encrypted Drive backup.</p>
-            </div>
-
+  <!-- 3. INSIDE THE APP: slides by itself, stops while touched or pointed at -->
+  <section class="kn-slider" id="inside-the-app">
+    <div class="kn-wrap">
+      <h2>Inside the app</h2>
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="knomyScreensCarouselTrack" tabindex="0" role="group" aria-label="Knomy screens">
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/overview.png" width="640" height="1235" alt="Knomy Overview screen"></div>
+            <span class="screen-pill">Overview</span>
+            <h3>Your whole month on one page</h3>
+            <p>What came in, what went out, and the payments coming up.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/backup-off.png" width="640" height="1235" alt="Knomy Backup screen"></div>
+            <span class="screen-pill">Backup</span>
+            <h3>Your records stay on your phone</h3>
+            <p>Google Drive is off until you turn it on. Then a locked copy goes to your own Drive.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/bank-messages.png" width="640" height="1235" alt="Knomy Review Inbox screen"></div>
+            <span class="screen-pill">Review Inbox</span>
+            <h3>Bank SMS, sorted</h3>
+            <p>Bank messages become entries that are ready to add. Nothing is added until you say yes.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/bank-statement.png" width="640" height="1235" alt="Knomy Import statement screen"></div>
+            <span class="screen-pill">Import statement</span>
+            <h3>Bring in a bank statement</h3>
+            <p>Knomy checks the balance and points out what is already there.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/wallet.png" width="640" height="1235" alt="Knomy Accounts screen"></div>
+            <span class="screen-pill">Accounts</span>
+            <h3>One wallet for everything</h3>
+            <p>Banks, cash, investments, cards, loans and what people owe you.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/reports.png" width="640" height="1235" alt="Knomy Reports screen"></div>
+            <span class="screen-pill">Reports</span>
+            <h3>Reports you can read</h3>
+            <p>Spending, income and cash flow as simple charts or a table.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/share-a-bill.png" width="640" height="1235" alt="Knomy Split screen" loading="lazy"></div>
+            <span class="screen-pill">Split</span>
+            <h3>Share a bill</h3>
+            <p>Split a bill with friends right where you add the expense.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/link-goal-investment.png" width="640" height="1235" alt="Knomy Link screen" loading="lazy"></div>
+            <span class="screen-pill">Link</span>
+            <h3>Link a goal or an investment</h3>
+            <p>Link an entry to a goal, or bond and FD interest to the investment that paid it.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/calendar.png" width="640" height="1235" alt="Knomy Calendar screen" loading="lazy"></div>
+            <span class="screen-pill">Calendar</span>
+            <h3>Every day in view</h3>
+            <p>See what came in and went out each day of the month.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/recurring.png" width="640" height="1235" alt="Knomy Recurring screen" loading="lazy"></div>
+            <span class="screen-pill">Recurring</span>
+            <h3>Every bill in view</h3>
+            <p>See which bills, EMIs and SIPs are done and which are next.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/budgets.png" width="640" height="1235" alt="Knomy Budgets screen" loading="lazy"></div>
+            <span class="screen-pill">Budgets</span>
+            <h3>Budgets that hold</h3>
+            <p>A clear line shows how far the month is and how much is left.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/goals.png" width="640" height="1235" alt="Knomy Goals screen" loading="lazy"></div>
+            <span class="screen-pill">Goals</span>
+            <h3>Goals that grow</h3>
+            <p>See how much is saved and whether you are on track.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/insights.png" width="640" height="1235" alt="Knomy Insights screen" loading="lazy"></div>
+            <span class="screen-pill">Insights</span>
+            <h3>See where it all went</h3>
+            <p>Your month as a tree: spent, invested and what stayed with you.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/ask-knomy.png" width="640" height="1235" alt="Knomy Ask Knomy screen" loading="lazy"></div>
+            <span class="screen-pill">Ask Knomy</span>
+            <h3>Or just ask</h3>
+            <p>Type a question in your own words. The answer comes from your own records.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/investments.png" width="640" height="1235" alt="Knomy Investments screen" loading="lazy"></div>
+            <span class="screen-pill">Investments</span>
+            <h3>Watch them grow</h3>
+            <p>What you put in, what it is worth now and how it grew.</p>
+          </div>
+          <div class="carousel-card app-slide-card">
+            <div class="screen-shot-frame"><img src="assets/knomy/screens/loan.png" width="640" height="1235" alt="Knomy Loans screen" loading="lazy"></div>
+            <span class="screen-pill">Loans</span>
+            <h3>Loans and EMIs</h3>
+            <p>One box is one year. See what is paid, and try paying early.</p>
           </div>
         </div>
       </div>
+      <p class="kn-also"><strong>Also inside:</strong> hide every amount with one tap, search and filters, who owes you, credit cards, net worth on any day, a plan for the month, reminders, your own categories and tags, shops it learns, export and import, a check of your records, calculators, light and dark, Trash for 7 days, and PIN or fingerprint lock.</p>
     </div>
   </section>
 
-  <!-- 4. UNIQUE FEATURES GRID (9 Features Tied to Know Your Money) -->
+  <!-- 4. WHY KNOMY IS UNIQUE -->
   <section class="landing-section-full section-white" id="unique-features">
     <div class="section-container">
       <div class="section-header">
@@ -254,57 +189,39 @@
 
       <div class="reveal-grid">
         <div class="reveal-card">
-          <div class="reveal-icon-wrap" style="background:#EEF4FE; color:#0B63D8;">📥</div>
-          <h3 class="reveal-card-title">Smart SMS &amp; PDF Review Inbox</h3>
-          <p class="reveal-card-desc">Scan bank SMS alerts and password-protected PDF/Excel statements locally with duplicate checks and opening/closing balance verification before anything touches your ledger.</p>
-        </div>
-
-        <div class="reveal-card">
-          <div class="reveal-icon-wrap" style="background:#E6F8F2; color:#00B37E;">✨</div>
-          <h3 class="reveal-card-title">Ask Knomy — Know Your Money</h3>
-          <p class="reveal-card-desc">Ask plain-English questions about spending, subcategories, or limits and get verifiable on-device FACT calculations with expandable formula proof.</p>
-        </div>
-
-        <div class="reveal-card">
-          <div class="reveal-icon-wrap" style="background:#FEF3C7; color:#D97706;">🗓️</div>
-          <h3 class="reveal-card-title">Cash Flow &amp; Net Worth Calendars</h3>
-          <p class="reveal-card-desc">Two side-by-side calendars showing daily inflows/outflows, credit card due dates, projected SIPs, and exact day-by-day Have, Owe &amp; Net Worth totals.</p>
-        </div>
-
-        <div class="reveal-card">
           <div class="reveal-icon-wrap" style="background:#F1F5F9; color:#0F2A4A;">🕵️</div>
           <h3 class="reveal-card-title">Decoy Stealth Mode</h3>
           <p class="reveal-card-desc">Long-press the header Eye icon in public to scramble every balance into harmless 1–2 digit decoy figures and lock editing until unlocked.</p>
         </div>
 
         <div class="reveal-card">
-          <div class="reveal-icon-wrap" style="background:#E6F8F2; color:#00B37E;">📈</div>
-          <h3 class="reveal-card-title">Link Bond &amp; FD Income</h3>
-          <p class="reveal-card-desc">Link coupon and FD interest payouts directly from Bank Income to your Investment returns without ever inflating principal valuation.</p>
-        </div>
-
-        <div class="reveal-card">
-          <div class="reveal-icon-wrap" style="background:#EEF4FE; color:#0B63D8;">🤝</div>
-          <h3 class="reveal-card-title">Multi-Account Contact Splits</h3>
-          <p class="reveal-card-desc">Split bills right inside Expense entry, settle friend receivables into Bank, Cash, Investments, or Loans, or mark unrecoverable splits transparently.</p>
-        </div>
-
-        <div class="reveal-card">
           <div class="reveal-icon-wrap" style="background:#FEF3C7; color:#D97706;">🎯</div>
-          <h3 class="reveal-card-title">Goals, Budgets &amp; Liquid Filters</h3>
-          <p class="reveal-card-desc">Customize which accounts and investments count toward Net Invested &amp; Total Liquid Allocation while tracking envelope budgets and savings goals.</p>
+          <h3 class="reveal-card-title">You Choose What Counts</h3>
+          <p class="reveal-card-desc">Pick which accounts and investments count toward your Net Invested and Total Liquid amounts, so the totals fit the way you see your money.</p>
         </div>
 
         <div class="reveal-card">
           <div class="reveal-icon-wrap" style="background:#F1F5F9; color:#0F2A4A;">📊</div>
-          <h3 class="reveal-card-title">Loan Amortization &amp; Flex SIPs</h3>
-          <p class="reveal-card-desc">Explore complete principal-vs-interest amortization schedules plus weekly, 15-day, and monthly SIP equivalents for predictable cash planning.</p>
+          <h3 class="reveal-card-title">SIPs On Your Own Schedule</h3>
+          <p class="reveal-card-desc">Weekly, every 15 days or monthly: Knomy works out what each SIP comes to in a month, so you can plan your cash.</p>
         </div>
 
         <div class="reveal-card">
-          <div class="reveal-icon-wrap" style="background:#EEF4FE; color:#0B63D8;">☁️</div>
-          <h3 class="reveal-card-title">2s Undo &amp; Private Drive Vault</h3>
-          <p class="reveal-card-desc">Every entry gives a 2-second Quick Undo + 30-day Trash restore, with optional encrypted backups stored strictly inside your Google Drive <code>appDataFolder</code>.</p>
+          <div class="reveal-icon-wrap" style="background:#FEF3C7; color:#D97706;">&#128467;&#65039;</div>
+          <h3 class="reveal-card-title">Net Worth On Any Day</h3>
+          <p class="reveal-card-desc">A second calendar just for net worth. Pick a day to see what you had, what you owed, and what changed it.</p>
+        </div>
+
+        <div class="reveal-card">
+          <div class="reveal-icon-wrap" style="background:#EEF4FE; color:#0B63D8;">&#129309;</div>
+          <h3 class="reveal-card-title">Settle Shared Bills Your Way</h3>
+          <p class="reveal-card-desc">When a friend pays you back, put it in Bank, Cash, Investments or Loans. If the money is not coming back, you can mark that too.</p>
+        </div>
+
+        <div class="reveal-card">
+          <div class="reveal-icon-wrap" style="background:#E6F8F2; color:#00B37E;">&#8617;&#65039;</div>
+          <h3 class="reveal-card-title">Undo, Then A Second Chance</h3>
+          <p class="reveal-card-desc">Undo an entry right after saving it. Deleted something by mistake? Bring it back from Trash within 7 days.</p>
         </div>
       </div>
     </div>
@@ -634,88 +551,96 @@
         <span class="close-modal-btn" onclick="closePrivacyModal()">&times;</span>
       </div>
       <div class="privacy-body">
-        <p><strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp; <strong>Application:</strong> Knomy (Know Your Money), Package ID <code>com.finnomy.knomy</code></p>
-        <p>This Privacy Policy (“Policy”) explains how FinNomy, a proprietorship having its principal place of business at Chennai, Tamil Nadu, India (“FinNomy”, “we”, “us”, or “our”), handles, processes, and safeguards personal and financial information inside the <strong>Knomy</strong> mobile application and its companion services. Knomy is architected from the ground up as a <strong>100% local-first personal finance operating system</strong>.</p>
-        <p>This Policy is published in compliance with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 (“SPDI Rules”), the Digital Personal Data Protection Act, 2023 (“DPDP Act”), Google Play User Data Policy, and the Google API Services User Data Policy.</p>
+        <p><strong>Effective Date:</strong> 31 December 2026 &nbsp;|&nbsp; <strong>Application:</strong> Knomy (Know Your Money), Package ID <code>com.finnomy.knomy</code></p>
+          <p>This Privacy Policy (“Policy”) explains how FinNomy, a proprietorship having its principal place of business at Chennai, Tamil Nadu, India (“FinNomy”, “we”, “us”, or “our”), handles, processes, and safeguards personal and financial information inside the <strong>Knomy</strong> (“Know Your Money”) mobile application on Android (<code>com.finnomy.knomy</code>) and iOS platforms and its companion services. Knomy is architected from the ground up as a <strong>100% local-first personal finance operating system</strong>.</p>
+          <p>This Policy is published in compliance with the Information Technology Act, 2000, the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 (“SPDI Rules”), the Digital Personal Data Protection Act, 2023 (“DPDP Act”), the Google Play User Data Policy (including Prominent Disclosure, Restricted Permissions, Financial Features, and Account Deletion requirements), Apple App Store Review Guidelines (Section 5.1 Privacy), and the Google API Services User Data Policy.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>1. LOCAL-FIRST ARCHITECTURE &amp; ZERO SERVER COLLECTION</h3>
-        <p>Unlike cloud-dependent expense trackers, Knomy does <strong>not</strong> run a central database storing your personal ledger:</p>
-        <ul>
-          <li>All bank accounts, credit card limits, cash wallets, transactions, recurring SIP/EMI schedules, loans, amortization schedules, mutual funds, bonds, split receivables, budgets, and goals reside exclusively inside an encrypted SQLite database stored locally on your Android device.</li>
-          <li>Knomy contains <strong>zero third-party advertising SDKs, zero tracking pixels, zero behavioural ad profiling, and zero third-party analytics telemetry</strong>.</li>
-          <li>FinNomy has zero remote access to your financial ledger, balances, or transaction descriptions.</li>
-        </ul>
+          <h3>1. LOCAL-FIRST ARCHITECTURE &amp; ZERO SERVER COLLECTION</h3>
+          <p>Unlike cloud-dependent expense trackers, Knomy does <strong>not</strong> run a central database storing your personal ledger:</p>
+          <ul>
+            <li>All bank accounts, credit card limits, cash wallets, transactions, recurring SIP/EMI schedules, loans, amortization schedules, mutual funds, bonds, split receivables, budgets, and goals are kept in a database inside Knomy’s private storage area on your device, which the operating system keeps closed to other apps. Your PIN hash and, if you turn on automatic backup, your backup password are kept in OS-protected secure storage (Android Keystore / Apple Keychain).</li>
+            <li><strong>Analytics and tracking:</strong> Knomy contains no analytics tools, does not collect your Advertising ID (AAID / IDFA), and does not build advertising profiles about you.</li>
+            <li><strong>Advertising:</strong> The current version of Knomy does not show advertisements. We may show advertisements in some versions or plans in the future. Before we do, we will update this Policy to say which advertising partner is used and what information it receives, and ask for your consent where the law requires it. Your financial records, SMS messages, bank statements, and Google user data will not be used to choose advertisements or be given to advertisers.</li>
+            <li>FinNomy has zero remote access to your financial ledger, balances, or transaction descriptions.</li>
+          </ul>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>2. ZERO BANK CREDENTIAL COLLECTION</h3>
-        <p>Knomy <strong>never</strong> asks for, scrapes, transmits, or stores your netbanking usernames, passwords, MPINs, OTPs, CVV codes, full card numbers, or UPI PINs. You are strictly advised never to enter confidential banking credentials into notes or descriptions inside the app.</p>
+          <h3>2. ZERO BANK CREDENTIAL COLLECTION</h3>
+          <p>Knomy <strong>never</strong> asks for, scrapes, transmits, or stores your netbanking usernames, passwords, MPINs, OTPs, CVV codes, full card numbers, or UPI PINs. You are strictly advised never to enter confidential banking credentials into notes or descriptions inside the app.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>3. DEVICE PERMISSIONS &amp; WHY KNOMY REQUESTS THEM</h3>
-        <p>Every permission requested by Knomy is optional, contextual, and processed locally on your device:</p>
-        <p><strong>3.1 SMS Access (<code>READ_SMS</code> &amp; <code>RECEIVE_SMS</code>):</strong> Used strictly on-device when enabled by you to detect transactional bank/card alerts (debit, credit, UPI, card spend, EMI) and stage them safely inside Knomy’s <strong>Review Inbox</strong>. Promotional OTPs and personal chats are ignored. Raw SMS messages remain solely on your phone and are never uploaded to FinNomy servers.</p>
-        <p><strong>3.2 File, Document &amp; PDF Statement Import:</strong> When you import bank or credit card statements (PDF, CSV, XLSX, including password-protected PDFs), file decryption and table parsing execute entirely inside local device memory. Statement passwords are used solely in volatile RAM for parsing and are never persisted or transmitted.</p>
-        <p><strong>3.3 Camera &amp; Photo Library / Attachments:</strong> Requested only when you explicitly attach a bill receipt image to a transaction or attach an optional screenshot to a Support / Problem Report inquiry.</p>
-        <p><strong>3.4 Biometrics &amp; App Lock Hardware:</strong> Used strictly through Android’s native biometric keystore alongside your 4-digit hashed PIN and customizable auto-lock timeout (including Immediate background lock). Biometric templates never leave your phone’s Trusted Execution Environment.</p>
-        <p><strong>3.5 Local Notifications &amp; Exact/Scheduled Alarms:</strong> Used locally on-device for daily transaction check-in reminders (e.g., 9:00 PM check-in) and upcoming EMI, SIP, budget, or credit card due alerts.</p>
+          <h3>3. DEVICE PERMISSIONS, PLATFORM DIFFERENCES &amp; WHY KNOMY REQUESTS THEM</h3>
+          <p>Every permission requested by Knomy is optional, contextual, and processed strictly locally on your device:</p>
+          <p><strong>3.1 SMS Access (Android Only — <code>READ_SMS</code> &amp; <code>RECEIVE_SMS</code>):</strong> Used strictly on-device when explicitly enabled by you solely to power Knomy’s core <strong>Personal Expense &amp; Financial Transaction Manager</strong> feature by detecting automated bank/card transaction alerts (debit, credit, UPI, card spend, EMI) and staging them inside Knomy’s <strong>Review Inbox</strong>. Personal human messages, contacts, promotional marketing SMS, and verification OTPs are automatically ignored. <strong>SMS messages are read and processed on your Android device. They are never uploaded to FinNomy servers, never shared with third parties, and never used for advertising, credit scoring, or loan underwriting.</strong> The text of a bank alert staged in your Review Inbox is saved with that entry. If you turn on backup, this text is part of the backup, which is encrypted on your phone with your own backup password before it is saved to your Google Drive. Note: iOS versions do not access or read SMS messages.</p>
+          <p><strong>3.2 File, Document &amp; PDF Statement Import (Android &amp; iOS):</strong> When you import bank or credit card statements (PDF, CSV, XLSX, including password-protected PDFs), file decryption and table parsing execute entirely inside local device memory. Statement passwords are used solely in volatile RAM during parsing and are never persisted or transmitted.</p>
+          <p><strong>3.3 Camera &amp; Photo Library / Attachments (Android &amp; iOS):</strong> Requested only when you explicitly capture or pick a bill receipt photo for a transaction or attach an optional screenshot to a Support / Problem Report inquiry. Knomy never scans your photo library in the background.</p>
+          <p><strong>3.4 Biometrics &amp; App Lock Hardware (Android Biometric Prompt / Apple Face ID &amp; Touch ID):</strong> Used strictly through your device’s native biometric keystore alongside your 4-digit hashed PIN and customizable auto-lock timeout (including Immediate background lock). Biometric templates stay inside your phone’s Trusted Execution Environment / Secure Enclave and are never readable by Knomy or FinNomy.</p>
+          <p><strong>3.5 Local Notifications, App Update Broadcasts, Boot Persistence &amp; Battery Optimization:</strong> Local alerts (9:00 AM EMI/SIP reminders and 9:00 PM check-in) operate strictly on-device using <code>POST_NOTIFICATIONS</code> and <code>RECEIVE_BOOT_COMPLETED</code>. Knomy may also open your phone’s battery settings page so that you can choose to let reminders run in the background. <strong>App Updates &amp; Announcements</strong> are on when you first install Knomy and can be turned off in Notification Settings. While they are on, Knomy registers a Firebase Cloud Messaging (FCM) push token solely to receive general broadcast update announcements via the topic <code>knomy_announcements</code> — zero personal financial balances, accounts, or transaction data are ever associated with push messaging, and you may opt out anytime via the Notification Settings toggle.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>4. GOOGLE SIGN-IN &amp; GOOGLE DRIVE BACKUP (<code>drive.appdata</code>)</h3>
-        <p>Knomy offers an optional cloud backup feature powered by your personal Google Account:</p>
-        <ul>
-          <li><strong>Requested OAuth Scopes:</strong> Basic profile identification (<code>email</code>, <code>profile</code>, <code>openid</code>) and the restricted Drive scope <code>https://www.googleapis.com/auth/drive.appdata</code>.</li>
-          <li><strong>Hidden App-Specific Folder Only:</strong> Knomy can only read, write, and delete encrypted backup snapshots and local vault recovery files that Knomy itself created inside your hidden Google Drive <code>appDataFolder</code>. Knomy cannot see, search, list, or access your personal Drive files, Photos, Docs, or other folders.</li>
-          <li><strong>Google API Limited Use Compliance:</strong> Knomy’s use and transfer of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color:#0B63D8; font-weight:600;">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is never sold, never shared with data brokers, never used for advertising, and never used to train generalized AI/ML models.</li>
-        </ul>
+          <h3>4. GOOGLE SIGN-IN, FIREBASE AUTHENTICATION &amp; GOOGLE DRIVE BACKUP (<code>drive.appdata</code>)</h3>
+          <p>Knomy offers an optional cloud backup feature powered by your personal Google Account and Firebase Authentication:</p>
+          <ul>
+            <li><strong>Account Identifiers Collected When Signed In:</strong> If you sign in with Google: your <code>email</code>, display name, profile photo URL, and Firebase Authentication UID / OAuth session token. If you sign up with an email address and password: your email address, name, and Firebase Authentication UID; the password is handled by Firebase Authentication, a Google service. These are used only to confirm who you are and to link your encrypted backup inside your Google Drive.</li>
+            <li><strong>Restricted Drive Scope (<code>https://www.googleapis.com/auth/drive.appdata</code>):</strong> Knomy can only read, write, and delete encrypted backup snapshots and local vault recovery files that Knomy itself created inside your hidden Google Drive <code>appDataFolder</code>. Knomy cannot see, search, list, or access your personal Drive files, Photos, Docs, or other folders.</li>
+            <li><strong>Your Backup Password:</strong> Backups are encrypted on your phone (AES-256) with a password that you choose. FinNomy does not receive this password and cannot open or recover a backup without it.</li>
+            <li><strong>Google API Limited Use Compliance:</strong> Knomy’s use and transfer of information received from Google APIs strictly adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style="color:#0B63D8; font-weight:600;">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is never sold, never shared with data brokers, never used for advertising or credit profiling, and never used to train generalized AI/ML models.</li>
+          </ul>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>5. AI ASSISTANT &amp; DETERMINISTIC PRIVACY</h3>
-        <p>When Ask Knomy features are enabled, verified mathematical totals are computed deterministically on-device. You can toggle Ask Knomy off or clear local conversational history at any time from <strong>Privacy &amp; Data Control</strong> inside the app. Your financial records are never used to train public AI models.</p>
+          <h3>5. ASK KNOMY &amp; DETERMINISTIC PRIVACY</h3>
+          <p>When Ask Knomy features are enabled so you can query and Know Your Money conversationally, verified mathematical totals are computed deterministically on-device. You can turn Ask Knomy off or clear your chats at any time from <strong>Privacy</strong> inside the app. Your financial records are never used to train public AI models.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>6. SPLIT CONTACTS, AUDIT LOGS &amp; DECOY STEALTH MODE</h3>
-        <p>Counterparty names entered for Split Expenses or Personal Loans are stored strictly in your local database so you can track receivables and settlements. To guard against physical shoulder-surfing, Knomy includes <strong>Decoy Stealth Mode</strong> (activated by long-pressing the header Eye icon), masking displayed balances with randomized single/double-digit decoy values and locking mutations until released.</p>
+          <h3>6. SPLIT CONTACTS, AUDIT LOGS &amp; DECOY STEALTH MODE</h3>
+          <p>Counterparty names entered for Split Expenses or Personal Loans are stored strictly in your local database so you can track receivables and settlements. To guard against physical shoulder-surfing, Knomy includes <strong>Decoy Stealth Mode</strong> (activated by long-pressing the header Eye icon), masking displayed balances with randomized single/double-digit decoy values and locking mutations until released.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>7. SUPPORT REQUESTS &amp; PROBLEM REPORTS</h3>
-        <p>When you voluntarily submit a <strong>Contact Support</strong> message or <strong>Problem Report</strong> from Help &amp; Support inside Knomy:</p>
-        <ul>
-          <li>Only the description, issue category, optional steps to reproduce, app version / OS metadata, and any screenshot you explicitly attach are transmitted to FinNomy support (<code>info.finnomy@gmail.com</code> / <code>contact.finnomy@gmail.com</code>).</li>
-          <li>Zero financial balances, zero transactions, zero PINs, and zero SQLite database files are ever included in support payloads.</li>
-        </ul>
+          <h3>7. SUPPORT REQUESTS &amp; PROBLEM REPORTS (WEB3FORMS)</h3>
+          <p>When you voluntarily submit a <strong>Contact Support</strong> message or <strong>Problem Report</strong> from Help &amp; Support inside Knomy:</p>
+          <ul>
+            <li>Only the description, issue category, optional steps to reproduce, basic technical details (app version, platform such as Android, problem category, and the time of sending), and any screenshot you explicitly attach are transmitted over HTTPS/TLS via <strong>Web3Forms</strong> (<code>api.web3forms.com</code>) to FinNomy support (<code>info.finnomy@gmail.com</code> / <code>contact.finnomy@gmail.com</code>).</li>
+            <li>Knomy never adds your balances, transactions, SMS contents, PIN, or database to a support message. Only what you type or attach yourself is sent, so please check a screenshot for private details first.</li>
+          </ul>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>8. DATA RETENTION, SOFT TRASH, EXPORT &amp; PERMANENT DELETION</h3>
-        <p><strong>8.1 Trash &amp; Audit Trail:</strong> Deleted transactions move to a local 30-day Trash bin (allowing recovery) alongside a local audit trail. Purged items are removed permanently from the local database.</p>
-        <p><strong>8.2 Data Portability:</strong> You may export your ledger anytime in standard CSV / backup snapshot formats protected by your app PIN.</p>
-        <p><strong>8.3 Permanent Deletion:</strong> You can delete all local data instantaneously using the <strong>Delete Account / Wipe Local Data</strong> option inside Knomy Settings, uninstalling the app, and/or revoking Knomy access inside your Google Account Security permissions and deleting app data from Google Drive Settings.</p>
+          <h3>8. DATA RETENTION, PORTABILITY, ACCOUNT &amp; DATA DELETION</h3>
+          <p><strong>8.1 Retention Windows:</strong> Local ledger data remains solely on your device until deleted by you (deleted items stay in the local Trash for 7 days, where you can put them back, and are then erased automatically). Optional encrypted backups in your Google Drive <code>appDataFolder</code> remain under your Google Account until deleted or overwritten by you. Support emails received by FinNomy are retained only as needed to resolve your inquiry (up to 12 months unless required by law).</p>
+          <p><strong>8.2 Data Portability:</strong> You may export your ledger anytime in standard CSV / backup snapshot formats protected by your app PIN.</p>
+          <p><strong>8.3 In-App Account &amp; Data Deletion:</strong> Open <strong>Privacy → Delete my account</strong> inside Knomy. This deletes all records on your phone, your encrypted backups in Google Drive <code>appDataFolder</code>, and your Firebase Authentication account. Your phone needs internet to remove the backups and the sign-in; if either could not be reached, Knomy tells you what is left so that you can try again or write to us. Uninstalling Knomy removes the records on your phone only. It does not remove your Google Drive backups or your sign-in.</p>
+          <p><strong>8.4 Web / Email Account &amp; Cloud Backup Deletion Request:</strong> Even without keeping the app installed, you may request permanent deletion of your Firebase Authentication UID record, Google sign-in association, and any support correspondence anytime by emailing <a href="mailto:info.finnomy@gmail.com" style="color:#0B63D8; font-weight:600;">info.finnomy@gmail.com</a> with the subject line <code>Knomy Account &amp; Data Deletion Request</code> from your registered email address. Verified requests are processed within <strong>7 business days</strong>.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>9. SECURITY PRACTICES</h3>
-        <p>Knomy uses encrypted local key storage, salted SHA-256 PIN hashing, failed-attempt lockouts, app-switcher screenshot/background masking when PIN lock is active, and TLS transport security for optional Drive backups.</p>
+          <h3>9. SECURITY PRACTICES</h3>
+          <p>Knomy uses OS-protected key storage, salted SHA-256 PIN hashing, a short lockout after repeated wrong PIN attempts, a blank preview in the recent-apps list on Android 13 and later, AES-256 encryption for backups, and HTTPS/TLS for sign-in, support messages, and Drive backups. The records on your phone are protected by your phone’s own screen lock and storage protection, so please keep a screen lock on.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>10. CHILDREN’S PRIVACY</h3>
-        <p>Knomy is intended for adults aged 18 years and older. FinNomy does not knowingly collect personal information from minors under 18.</p>
+          <h3>10. YOUR PRIVACY RIGHTS (DPDP ACT &amp; GLOBAL USERS)</h3>
+          <p>Subject to applicable data protection laws, you have the right to: (a) access and export your personal financial data directly from your device; (b) correct inaccurate records inside the app; (c) erase local and authenticated account data in-app or via email; (d) withdraw consent for optional SMS, camera, biometric, notification, or Google Drive permissions anytime through device Settings; (e) nominate an individual under India’s DPDP Act; and (f) escalate unresolved privacy grievances to our Grievance Desk below.</p>
 
-        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
-        <h3>11. CHANGES TO THIS POLICY &amp; GRIEVANCE CONTACT</h3>
-        <p>We may update this Policy as Knomy evolves (such as optional push notifications or Play Store updates). Updated versions become effective when posted on FinNomy. For any privacy questions, data requests, or grievances, please contact:</p>
-        <p><strong>FinNomy — Knomy Privacy &amp; Grievance Desk</strong><br>
-        Email: <a href="mailto:info.finnomy@gmail.com">info.finnomy@gmail.com</a><br>
-        Location: Chennai, Tamil Nadu, India</p>
+          <h3>11. CHILDREN’S PRIVACY</h3>
+          <p>Knomy is intended for adults aged 18 years and older. FinNomy does not knowingly collect personal information from minors under 18. If we learn that minor personal data has been provided via support channels without parental consent, we will delete it promptly.</p>
+
+          <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+          <h3>12. CHANGES TO THIS POLICY &amp; GRIEVANCE CONTACT</h3>
+          <p>We may update this Policy as Knomy evolves across Android and iOS releases. Updated versions become effective when posted on FinNomy with an updated effective date. For any privacy questions, account/data deletion requests, or grievances, please contact:</p>
+          <p><strong>FinNomy — Knomy Privacy &amp; Grievance Desk</strong><br>
+          Email: <a href="mailto:info.finnomy@gmail.com" style="color:#0B63D8; font-weight:600;">info.finnomy@gmail.com</a><br>
+          Location: Chennai, Tamil Nadu, India</p>
       </div>
     </div>
   </div>
@@ -813,45 +738,32 @@
   <!-- Standard FinNomy Modals JS -->
   <script src="js/modals.js"></script>
 
-  <!-- Right-to-Left Auto-Rotating "Inside The App" Carousel (2-Second Interval) -->
+  <!-- Auto-scrolling app screens -->
   <script>
-    (function initKnomyScreensCarousel() {
+    (function () {
       const track = document.getElementById('knomyScreensCarouselTrack');
-      if (!track) return;
+      let timer = null;
+      let place = null; // where the slide is going; null after the visitor moved it
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let autoScrollInterval = null;
-      const scrollDelay = 2000;
-
-      function stepNext() {
-        const firstCard = track.querySelector('.carousel-card');
-        const cardWidth = firstCard ? (firstCard.offsetWidth + 20) : 290;
-        const maxScroll = track.scrollWidth - track.clientWidth;
-
-        if (track.scrollLeft >= maxScroll - 5) {
-          track.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          track.scrollBy({ left: cardWidth, behavior: 'smooth' });
-        }
+      function next() {
+        const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+        const end = track.scrollWidth - track.clientWidth;
+        if (place === null) place = Math.round(track.scrollLeft / step) * step;
+        place = place >= end - 5 ? 0 : Math.min(place + step, end);
+        track.scrollTo({ left: place, behavior: 'smooth' });
       }
+      function stop() { clearInterval(timer); timer = null; place = null; }
+      function start() { if (!still && !timer) timer = setInterval(next, 2000); }
 
-      function startTimer() {
-        if (!autoScrollInterval) {
-          autoScrollInterval = setInterval(stepNext, scrollDelay);
-        }
-      }
-
-      function stopTimer() {
-        if (autoScrollInterval) {
-          clearInterval(autoScrollInterval);
-          autoScrollInterval = null;
-        }
-      }
-
-      startTimer();
-      track.addEventListener('mouseenter', stopTimer);
-      track.addEventListener('mouseleave', startTimer);
-      track.addEventListener('touchstart', stopTimer, { passive: true });
-      track.addEventListener('touchend', startTimer, { passive: true });
+      track.addEventListener('mouseenter', stop);
+      track.addEventListener('mouseleave', start);
+      track.addEventListener('focus', stop);
+      track.addEventListener('blur', start);
+      track.addEventListener('touchstart', stop, { passive: true });
+      track.addEventListener('touchend', start, { passive: true });
+      track.addEventListener('touchcancel', start, { passive: true });
+      start();
     })();
   </script>
 

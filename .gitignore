@@ -15,7 +15,7 @@ test-*.txt
 *.tmp
 scratch/
 .localappdata/
-knomy/
+/knomy/
 knomy-preview.html
 debug_mgse.js
 math_audit.js
